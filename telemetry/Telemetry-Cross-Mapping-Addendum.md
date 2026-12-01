@@ -7,6 +7,52 @@
 
 ---
 
+## Table of Contents
+
+<!-- BEGIN GENERATED: toc -->
+- [How this addendum is organized](#how-this-addendum-is-organized)
+- [1. OCSF](#1-ocsf)
+  - [1.1 What it is, and the version mapped](#11-what-it-is-and-the-version-mapped)
+  - [1.2 Correspondence](#12-correspondence)
+  - [1.3 Gaps](#13-gaps)
+  - [1.4 Asks](#14-asks)
+  - [1.5 What it contributes](#15-what-it-contributes)
+  - [1.6 Divergences and open items](#16-divergences-and-open-items)
+- [2. OpenTelemetry](#2-opentelemetry)
+  - [2.1 What it is, and the version mapped](#21-what-it-is-and-the-version-mapped)
+  - [2.2 Correspondence](#22-correspondence)
+  - [2.3 Gaps](#23-gaps)
+  - [2.4 Asks](#24-asks)
+  - [2.5 What it contributes](#25-what-it-contributes)
+  - [2.6 Divergences and open items](#26-divergences-and-open-items)
+  - [2.7 Signal selection: traces, events/logs, metrics](#27-signal-selection-traces-eventslogs-metrics)
+  - [2.8 Context propagation, sampling, privacy and canonicalization](#28-context-propagation-sampling-privacy-and-canonicalization)
+- [3. AITF](#3-aitf)
+  - [3.1 What it is, and the version mapped](#31-what-it-is-and-the-version-mapped)
+  - [3.2 Correspondence](#32-correspondence)
+  - [3.3 Gaps](#33-gaps)
+  - [3.4 Path to OCSF and OpenTelemetry](#34-path-to-ocsf-and-opentelemetry)
+- [4. OWASP AOS](#4-owasp-aos)
+  - [4.1 What it is, and the version mapped](#41-what-it-is-and-the-version-mapped)
+  - [4.2 Correspondence](#42-correspondence)
+  - [4.3 Gaps](#43-gaps)
+  - [4.4 Asks](#44-asks)
+  - [4.5 What it contributes](#45-what-it-contributes)
+  - [4.6 Divergences and open items](#46-divergences-and-open-items)
+- [5. ODIS](#5-odis)
+  - [5.1 What it is, and the version mapped](#51-what-it-is-and-the-version-mapped)
+  - [5.2 Correspondence](#52-correspondence)
+  - [5.3 Notes on the mapping](#53-notes-on-the-mapping)
+- [6. NIST CSF, AI RMF and ISO/IEC 42001](#6-nist-csf-ai-rmf-and-isoiec-42001)
+  - [6.1 What they are, and the versions mapped](#61-what-they-are-and-the-versions-mapped)
+  - [6.2 Correspondence](#62-correspondence)
+  - [6.3 Asks](#63-asks)
+- [References](#references)
+  - [Primary sources (attack corpus & taxonomy)](#primary-sources-attack-corpus--taxonomy)
+  - [Standards & frameworks](#standards--frameworks)
+  - [Other sources](#other-sources)
+<!-- END GENERATED: toc -->
+
 ## How this addendum is organized
 
 This addendum maps the field set onto the specifications that carry security telemetry, and states what each would need to carry the rest. **OCSF** and **OpenTelemetry** are its two target audiences, in that order: OCSF is how a SIEM consumes the telemetry, OpenTelemetry how instrumentation emits it. **AITF** is the bridge: it emits to both today and stages the changes proposed to the other two. The remaining sections are cross references, included for completeness.
