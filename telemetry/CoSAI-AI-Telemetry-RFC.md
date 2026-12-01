@@ -12,6 +12,48 @@
 
 ---
 
+## Table of Contents
+
+<!-- BEGIN GENERATED: toc -->
+- [1. Introduction](#1-introduction)
+  - [1.1 One umbrella, many efforts](#11-one-umbrella-many-efforts)
+  - [1.2 For example: EchoLeak](#12-for-example-echoleak)
+- [2. Scope](#2-scope)
+  - [2.1 In scope](#21-in-scope)
+  - [2.2 Not in scope](#22-not-in-scope)
+  - [2.3 Terms](#23-terms)
+- [3. How To Use This Doc](#3-how-to-use-this-doc)
+  - [3.1 For CISOs](#31-for-cisos)
+  - [3.2 For defenders of AI systems](#32-for-defenders-of-ai-systems)
+- [4. Principles](#4-principles)
+  - [4.1 Detection first](#41-detection-first)
+  - [4.2 Evidence sets the tier](#42-evidence-sets-the-tier)
+  - [4.3 Untrusted instruction is the attack state](#43-untrusted-instruction-is-the-attack-state)
+  - [4.4 The agent might be lying](#44-the-agent-might-be-lying)
+  - [4.5 A missing verdict is not an allow](#45-a-missing-verdict-is-not-an-allow)
+  - [4.6 Record your boundary, not their internals](#46-record-your-boundary-not-their-internals)
+  - [4.7 Tiers](#47-tiers)
+- [5. Conformance](#5-conformance)
+  - [5.1 Applicability and emission](#51-applicability-and-emission)
+  - [5.2 Sampling](#52-sampling)
+  - [5.3 Content hashing](#53-content-hashing)
+  - [5.4 Propagated context](#54-propagated-context)
+- [6. Field catalog](#6-field-catalog)
+  - [6.1 Identifiers, trace context and model identity](#61-identifiers-trace-context-and-model-identity)
+  - [6.2 Content, trust, verdicts and their availability](#62-content-trust-verdicts-and-their-availability)
+  - [6.3 Tool calls and policy decisions](#63-tool-calls-and-policy-decisions)
+  - [6.4 Memory and retrieval](#64-memory-and-retrieval)
+  - [6.5 Orchestration](#65-orchestration)
+  - [6.6 Identity, provenance and inventory](#66-identity-provenance-and-inventory)
+  - [6.7 Training data and training infrastructure](#67-training-data-and-training-infrastructure)
+- [7. Conclusion](#7-conclusion)
+- [8. References](#8-references)
+  - [Primary sources (attack corpus & taxonomy)](#primary-sources-attack-corpus--taxonomy)
+  - [Real-world attack primary sources](#real-world-attack-primary-sources)
+  - [Standards & frameworks](#standards--frameworks)
+  - [Other sources](#other-sources)
+<!-- END GENERATED: toc -->
+
 ## 1. Introduction
 
 AI systems now read untrusted content, decide what to do about it, and act: calling tools, writing memory, retrieving documents, sending mail, invoking other agents. Attacks against them succeed in the gap between reading and acting. Detection has to happen in that gap, as far left in the kill chain as possible.
