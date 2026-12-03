@@ -1,0 +1,44 @@
+# Curation registry batch. Edit status only through tools/curate.py, or by hand
+# keeping decided_by and decided_on filled in. See curate.py for the schema.
+- id: Q:ocsf_ai_operation_findings
+  type: ask
+  subject:
+    ask: ocsf_ai_operation_findings
+  source: issue-190
+  proposal:
+    id: ocsf_ai_operation_findings
+    publication: ocsf
+    summary: Apply the ai_operation profile to the Findings category so a Detection Finding can carry ai_agent (and ai_model, delegation) at the root, with a class-level description scoping ai_agent to the agent the finding is about; until then use evidences[].ai_agent.
+    proposes: []
+    tracking: []
+    status: proposed
+  reason: 'Issue 190 (from WS4 #371, agent behavioral monitoring). Checked against ocsf-schema v1.9.0 and v1.10.0: events/findings/finding.json applies only incident (and physical_site in 1.10.0), so root ai_agent does not validate on class 2004; evidences[].ai_agent does (ocsf-schema#1681). Precedent: ocsf-schema#1578 (ai_operation on Process Activity).'
+  status: proposed
+- id: M:guardrail_input_verdict:ocsf:issue190
+  type: mapping
+  subject:
+    field: guardrail_input_verdict
+    publication: ocsf
+  source: issue-190
+  proposal:
+    coverage: partial
+    constructs: ['class:2004']
+    gap: No guardrail-verdict object
+    asks: [ocsf_ai_guardrail]
+    note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
+  reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added.'
+  status: proposed
+- id: M:guardrail_output_verdict:ocsf:issue190
+  type: mapping
+  subject:
+    field: guardrail_output_verdict
+    publication: ocsf
+  source: issue-190
+  proposal:
+    coverage: partial
+    constructs: ['class:2004']
+    gap: No guardrail-verdict object
+    asks: [ocsf_ai_guardrail]
+    note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
+  reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added.'
+  status: proposed
