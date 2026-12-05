@@ -13,7 +13,10 @@
     tracking: [ocsf-schema#1854, ocsf-schema#1855]
     status: open
   reason: 'Issue 190 (from WS4 #371, agent behavioral monitoring). Checked against ocsf-schema v1.9.0 and v1.10.0: events/findings/finding.json applies only incident (and physical_site in 1.10.0), so root ai_agent does not validate on class 2004; evidences[].ai_agent does (ocsf-schema#1681). Precedent: ocsf-schema#1578 (ai_operation on Process Activity).'
-  status: proposed
+  status: accepted
+  decided_by: jo5iah
+  decided_on: '2026-12-05'
+  applied: '2026-12-05'
 - id: M:guardrail_input_verdict:ocsf:issue190
   type: mapping
   subject:
@@ -27,7 +30,7 @@
     asks: [ocsf_ai_guardrail, ocsf_ai_operation_findings]
     note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
   reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added. The ask is named in asks so it is referenced by a field (tools/validate.py) and the gap states what it answers.'
-  status: proposed
+  status: accepted
   amended:
   - proposal:
       coverage: partial
@@ -38,6 +41,9 @@
     reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added.'
     by: jo5iah
     'on': '2026-12-05'
+  decided_by: jo5iah
+  decided_on: '2026-12-05'
+  applied: '2026-12-05'
 - id: M:guardrail_output_verdict:ocsf:issue190
   type: mapping
   subject:
@@ -51,7 +57,7 @@
     asks: [ocsf_ai_guardrail, ocsf_ai_operation_findings]
     note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
   reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added. The ask is named in asks so it is referenced by a field (tools/validate.py) and the gap states what it answers.'
-  status: proposed
+  status: accepted
   amended:
   - proposal:
       coverage: partial
@@ -62,3 +68,6 @@
     reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added.'
     by: jo5iah
     'on': '2026-12-05'
+  decided_by: jo5iah
+  decided_on: '2026-12-05'
+  applied: '2026-12-05'

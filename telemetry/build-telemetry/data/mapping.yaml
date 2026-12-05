@@ -428,6 +428,12 @@ asks:
   tracking: []
   status: proposed
   rationale: '`gen_ai.agent.id` is defined as the stable identifier of the agent, so it cannot also identify one running instance of it. `service.instance.id` identifies the service instance, which is the agent instance only where one service hosts one agent. Per-instance quarantine needs the instance itself (AD §1.1).'
+- id: ocsf_ai_operation_findings
+  publication: ocsf
+  summary: Apply the ai_operation profile to the Findings category so a Detection Finding can carry ai_agent (and ai_model, delegation) at the root, with a class-level description scoping ai_agent to the agent the finding is about; until then use evidences[].ai_agent.
+  proposes: []
+  tracking: [ocsf-schema#1854, ocsf-schema#1855]
+  status: open
 fields:
   agent_name:
     ocsf:
@@ -870,8 +876,9 @@ fields:
     ocsf:
       coverage: partial
       constructs: ['class:2004']
-      gap: No guardrail-verdict object
-      asks: [ocsf_ai_guardrail]
+      gap: No guardrail-verdict object; the agent cannot be named at the root of a Finding
+      asks: [ocsf_ai_guardrail, ocsf_ai_operation_findings]
+      note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
     otel:
       coverage: partial
       constructs: [gen_ai.evaluation.score.value]
@@ -939,8 +946,9 @@ fields:
     ocsf:
       coverage: partial
       constructs: ['class:2004']
-      gap: No guardrail-verdict object
-      asks: [ocsf_ai_guardrail]
+      gap: No guardrail-verdict object; the agent cannot be named at the root of a Finding
+      asks: [ocsf_ai_guardrail, ocsf_ai_operation_findings]
+      note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
     otel:
       coverage: partial
       constructs: [gen_ai.evaluation.score.value]
