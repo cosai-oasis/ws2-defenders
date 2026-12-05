@@ -55,14 +55,14 @@ publications:
     name: Open Cybersecurity Schema Framework
     reference: 37
     repository: https://github.com/ocsf/ocsf-schema
-    release: 1.9.0
-    commit: 856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba
-    released: '2026-08-03'
+    release: 1.10.0
+    commit: 2d209039d9c476ab76e83fb58b6f99374d40a994
+    released: '2026-11-20'
     schema: [dictionary.json, objects/, events/, profiles/]
     verified: true
-    verified_on: '2026-10-02'
+    verified_on: '2026-12-05'
     verified_how: every construct mapping.yaml cites resolves at this pin (tools/validate.py); coverage judged from the schema's own definitions
-    note: XM's mapping also cites open proposals (ocsf-schema#1640, #1704, #1724, #1729, #1739); constructs from them are asks, not 1.9.0.
+    note: XM's mapping also cites open proposals (ocsf-schema#1640, #1724, #1739, #1756, #1854); constructs from them are asks, not 1.10.0.
   otel_genai:
     name: OpenTelemetry GenAI semantic conventions
     reference: 35
