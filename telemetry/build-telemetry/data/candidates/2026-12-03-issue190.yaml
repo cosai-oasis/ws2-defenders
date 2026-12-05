@@ -23,11 +23,21 @@
   proposal:
     coverage: partial
     constructs: ['class:2004']
-    gap: No guardrail-verdict object
-    asks: [ocsf_ai_guardrail]
+    gap: No guardrail-verdict object; the agent cannot be named at the root of a Finding
+    asks: [ocsf_ai_guardrail, ocsf_ai_operation_findings]
     note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
-  reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added.'
+  reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added. The ask is named in asks so it is referenced by a field (tools/validate.py) and the gap states what it answers.'
   status: proposed
+  amended:
+  - proposal:
+      coverage: partial
+      constructs: ['class:2004']
+      gap: No guardrail-verdict object
+      asks: [ocsf_ai_guardrail]
+      note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
+    reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added.'
+    by: jo5iah
+    'on': '2026-12-05'
 - id: M:guardrail_output_verdict:ocsf:issue190
   type: mapping
   subject:
@@ -37,8 +47,18 @@
   proposal:
     coverage: partial
     constructs: ['class:2004']
-    gap: No guardrail-verdict object
-    asks: [ocsf_ai_guardrail]
+    gap: No guardrail-verdict object; the agent cannot be named at the root of a Finding
+    asks: [ocsf_ai_guardrail, ocsf_ai_operation_findings]
     note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
-  reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added.'
+  reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added. The ask is named in asks so it is referenced by a field (tools/validate.py) and the gap states what it answers.'
   status: proposed
+  amended:
+  - proposal:
+      coverage: partial
+      constructs: ['class:2004']
+      gap: No guardrail-verdict object
+      asks: [ocsf_ai_guardrail]
+      note: The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings).
+    reason: 'Issue 190, done-when item 4: class:2004 citations checked against the ai_operation constraint. Coverage unchanged; note added.'
+    by: jo5iah
+    'on': '2026-12-05'
