@@ -73,7 +73,7 @@ For OCSF, OpenTelemetry, AITF and ODIS the correspondence and the asks are gener
 <!-- BEGIN GENERATED: xm pins -->
 | Publication | Pinned at | Reference | Mapping checked against the pin |
 | :------------------ | :------------------ | :--- | :------------------ |
-| Open Cybersecurity Schema Framework | 1.9.0 (2026-08-03) | [[37]](#standards--frameworks) | yes, 2026-10-02 |
+| Open Cybersecurity Schema Framework | 1.10 (2026-11-20) | [[37]](#standards--frameworks) | yes, 2026-12-09 |
 | OpenTelemetry GenAI semantic conventions | commit `e07f4eb` (2026-10-02) | [[35]](#standards--frameworks) | yes, 2026-10-02 |
 | OpenTelemetry semantic conventions (core) | v1.44.0 (2026-08-04) | [[35]](#standards--frameworks) | yes, 2026-10-02 |
 | AI Telemetry Framework | commit `e17c514` (2026-09-07) | [[25]](#standards--frameworks) | yes, 2026-10-02 |
@@ -106,9 +106,9 @@ CoSAI is engaging the **OpenTelemetry** and **OCSF** communities directly on thi
 
 ### 1.1 What it is, and the version mapped
 
-OCSF, the Open Cybersecurity Schema Framework [[37]](#standards--frameworks), is the vendor-neutral schema SIEMs normalize security events into: event classes with typed attributes, extended by profiles. The mapping is against release 1.9.0 (3 August 2026).
+OCSF, the Open Cybersecurity Schema Framework [[37]](#standards--frameworks), is the vendor-neutral schema SIEMs normalize security events into: event classes with typed attributes, extended by profiles. The mapping is against release 1.10 (20 November 2026).
 
-OCSF 1.9.0 already carries an `ai_operation` profile on API Activity (6003): `ai_agent`, `ai_model`, `delegation` and `message_context`. Record integrity is a separate profile, `record_integrity`, attached to the base event. The correspondence below is against that release; constructs proposed in open pull requests are asks, not coverage.
+OCSF 1.10 carries an `ai_operation` profile on API Activity (6003): `ai_agent`, `ai_capability`, `ai_model`, `ai_status`, `delegation` and `message_context`. Record integrity is a separate profile, `record_integrity`, attached to the base event. The correspondence below is against that release; constructs proposed in open pull requests are asks, not coverage.
 
 ### 1.2 Correspondence
 
@@ -118,7 +118,7 @@ OCSF 1.9.0 already carries an `ai_operation` profile on API Activity (6003): `ai
 | Field | Tier | Coverage | Carried by | Gap or note | Asks |
 | :------------------ | :---- | :------- | :------------------ | :------------------ | :---------- |
 | [Agent Name](Telemetry-Attack-Detection-Addendum.md#f-agent-name) | MUST | covered | `object:ai_agent`, `attribute:name` |  |  |
-| [Agent Registration Identity](Telemetry-Attack-Detection-Addendum.md#f-agent-registration-identity) | MUST | covered | `object:ai_agent`, `attribute:uid` | OCSF 1.9.0 describes ai_agent as having "a stable logical identity across runs and a restart-sensitive instance identity"; uid is the first, instance_uid the second. |  |
+| [Agent Registration Identity](Telemetry-Attack-Detection-Addendum.md#f-agent-registration-identity) | MUST | covered | `object:ai_agent`, `attribute:uid` | OCSF 1.10 describes ai_agent as having "a stable logical identity across runs and a restart-sensitive instance identity"; uid is the first, instance_uid the second. |  |
 | [Agent (Runtime) Instance ID](Telemetry-Attack-Detection-Addendum.md#f-agent-runtime-instance-id) | MUST | covered | `object:ai_agent`, `attribute:instance_uid` |  |  |
 | [Workflow / Run ID](Telemetry-Attack-Detection-Addendum.md#f-workflow-run-id) | MUST | none |  | No workflow or run identifier. | [ocsf_ai_operation_identifiers](#ask-ocsf-ai-operation-identifiers) |
 | [Session / Turn / Step IDs](Telemetry-Attack-Detection-Addendum.md#f-session-turn-step-ids) | MUST | partial | `object:message_context` | A session identifier only; no turn or step. | [ocsf_ai_operation_identifiers](#ask-ocsf-ai-operation-identifiers) |
@@ -330,7 +330,7 @@ The table states each gap. Two need more than a cell.
 
 <a id="ask-ocsf-backend-route"></a>**`ocsf_backend_route`** (proposed). Add the routing constraint in force, the candidate backends and the backend chosen to ai_operation. *Closes:* [Backend / Route Restriction Decision](Telemetry-Attack-Detection-Addendum.md#f-backend-route-restriction-decision) (SHOULD, 0 instances).
 
-<a id="ask-ocsf-chain-end"></a>**`ocsf_chain_end`** (proposed). Add an end-of-chain marker to attestation, so a verifier can tell a closed chain from a truncated one. The signature bytes on digital_signature, merged as ocsf-schema#1709 after 1.9.0, complete the signed chain head. *Closes:* [Event Sequence Continuity](Telemetry-Attack-Detection-Addendum.md#f-event-sequence-continuity) (SHOULD, 0 instances). The OpenTelemetry Audit Logging data model already carries the marker as `audit.sequence.end` [[88]](#other-sources).
+<a id="ask-ocsf-chain-end"></a>**`ocsf_chain_end`** (proposed). Add an end-of-chain marker to attestation, so a verifier can tell a closed chain from a truncated one. The signature bytes on digital_signature, released in OCSF 1.10 (ocsf-schema#1709), complete the signed chain head. *Closes:* [Event Sequence Continuity](Telemetry-Attack-Detection-Addendum.md#f-event-sequence-continuity) (SHOULD, 0 instances). The OpenTelemetry Audit Logging data model already carries the marker as `audit.sequence.end` [[88]](#other-sources).
 
 <a id="ask-ocsf-model-provenance"></a>**`ocsf_model_provenance`** (proposed). Standardize model provider and provenance or signing attributes in ai_operation. *Closes:* [Model Provenance / Signing / Hash](Telemetry-Attack-Detection-Addendum.md#f-model-provenance-signing-hash) (SHOULD, 0 instances).
 
@@ -821,7 +821,7 @@ AOS has no counterpart for three MUST fields. It records a message's role but no
 
 **Bind to OpenTelemetry's GenAI conventions.** The OpenTelemetry binding names `agent.*`, `llm.model.name` and `llm.provider.name`, which are not current semantic conventions. `gen_ai.*`, `gen_ai.tool.definitions` and `mcp.*` now carry much of what AOS models by hand ([§2](#2-opentelemetry)).
 
-**Bind to OCSF's `ai_operation` profile.** The OCSF binding extends API Activity (6003) with an `unmapped.aos` namespace (`unmapped.asop` in its implementation examples) and types the agent as an `actor.user` with `type_id: 99` and type `"AI Agent"`. OCSF 1.9.0 carries the agent as `ai_agent` and its authority as `delegation` ([§1.6](#16-divergences-and-open-items)).
+**Bind to OCSF's `ai_operation` profile.** The OCSF binding extends API Activity (6003) with an `unmapped.aos` namespace (`unmapped.asop` in its implementation examples) and types the agent as an `actor.user` with `type_id: 99` and type `"AI Agent"`. OCSF 1.10 carries the agent as `ai_agent` and its authority as `delegation` ([§1.6](#16-divergences-and-open-items)).
 
 ### 4.5 What it contributes
 
@@ -1036,7 +1036,7 @@ ISO/IEC 42001 Annex A requires event logging over the AI system life cycle (A.6.
 
 35. **OpenTelemetry, GenAI semantic conventions.** Now maintained in a dedicated repository: <https://github.com/open-telemetry/semantic-conventions-genai>. Spans, metrics, events, MCP, and provider-specific conventions, **all at Development status**. Attribute registry: <https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/>. Entries marked *Deprecated* there mostly reflect the relocation rather than withdrawal, but not always: some were **renamed** in the move (`gen_ai.usage.cache_creation.input_tokens` → `gen_ai.usage.cache_write.input_tokens`) and some were **withdrawn outright** (`gen_ai.prompt` and `gen_ai.completion`, both `reason: obsoleted`, "Removed, no replacement at this time"). Names therefore come from the new repository, not the deprecated registry. **Names cited from it resolve at `semantic-conventions-genai` commit `e07f4eb` (2 October 2026), which publishes no releases, and at `semantic-conventions` release v1.44.0 (4 August 2026).**
 36. **OpenTelemetry, core specification.** Signals, context propagation, sampling. <https://opentelemetry.io/docs/specs/otel/> · **W3C Trace Context**: <https://www.w3.org/TR/trace-context/> · MCP context propagation via `params._meta` (Specification Enhancement Proposal **SEP-414**): <https://modelcontextprotocol.io/community/seps/414-request-meta>
-37. **OCSF. Open Cybersecurity Schema Framework.** <https://ocsf.io/> · schema browser: <https://schema.ocsf.io/>. Cited at release 1.9.0 (3 August 2026).
+37. **OCSF. Open Cybersecurity Schema Framework.** <https://ocsf.io/> · schema browser: <https://schema.ocsf.io/>. Cited at release 1.10 (20 November 2026).
 38. **OWASP AOS, Agent Observability Standard.** OWASP. <https://aos.owasp.org/>. Three pillars (Instrument / Trace / Inspect). *Working draft.* Verified against the specification sources at commit `e4a50f6` (30 December 2025), schema version **0.1.0** (`specification/AOS/aos_schema.json` in [OWASP/www-project-agent-observability-standard](https://github.com/OWASP/www-project-agent-observability-standard)); the specification last changed on 10 November 2025.
 39. **Model Context Protocol (MCP).** <https://modelcontextprotocol.io/>. Tools, resources, prompts, sampling, elicitation, roots. Cited at specification version 2026-07-28.
 40. **A2A, Agent-to-Agent Protocol.** <https://a2a-protocol.org/>. Agent cards, task lifecycle, push-notification configuration. Cited at release v1.0.1 (28 May 2026).

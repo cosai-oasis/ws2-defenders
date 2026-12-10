@@ -260,7 +260,7 @@ asks:
   status: proposed
 - id: ocsf_chain_end
   publication: ocsf
-  summary: Add an end-of-chain marker to attestation, so a verifier can tell a closed chain from a truncated one. The signature bytes on digital_signature, merged as ocsf-schema#1709 after 1.9.0, complete the signed chain head.
+  summary: Add an end-of-chain marker to attestation, so a verifier can tell a closed chain from a truncated one. The signature bytes on digital_signature, released in OCSF 1.10 (ocsf-schema#1709), complete the signed chain head.
   proposes: []
   tracking: []
   status: proposed
@@ -455,7 +455,7 @@ fields:
     ocsf:
       coverage: covered
       constructs: ['object:ai_agent', 'attribute:uid']
-      note: OCSF 1.9.0 describes ai_agent as having "a stable logical identity across runs and a restart-sensitive instance identity"; uid is the first, instance_uid the second.
+      note: OCSF 1.10 describes ai_agent as having "a stable logical identity across runs and a restart-sensitive instance identity"; uid is the first, instance_uid the second.
     otel:
       coverage: covered
       constructs: [gen_ai.agent.id]

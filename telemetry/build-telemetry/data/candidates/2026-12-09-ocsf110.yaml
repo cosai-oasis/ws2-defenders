@@ -1,0 +1,243 @@
+# Curation registry batch. Edit status only through tools/curate.py, or by hand
+# keeping decided_by and decided_on filled in. See curate.py for the schema.
+- id: M:granted_authorizations_scope:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: granted_authorizations_scope
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: partial
+    constructs: ['object:delegation', 'attribute:scopes']
+    gap: scopes is optional and holds scope labels only; no narrowing-check outcome or reference to the rules it ran against
+    asks: [ocsf_delegation_lineage]
+  reason: 'OCSF 1.10 (tag 1.10, 2026-11-20) adds delegation.scopes (ocsf-schema#1705): "the authorization scopes granted at this delegation node". The declared scope now has a home; the compound field also records the narrowing-check outcome and its rules, which do not. none to partial.'
+  status: proposed
+- id: M:resource_indicators_constraints:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: resource_indicators_constraints
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: partial
+    constructs: ['object:delegation', 'attribute:audience', 'attribute:expiration_time']
+    gap: audience and expiration_time carry the target and the time limit; no purpose, rate, locality or data_classification constraints
+    asks: [ocsf_delegation_lineage]
+  reason: 'OCSF 1.10 adds delegation.audience and delegation.expiration_time (ocsf-schema#1705). Target audience and time are covered; the other constraints remain the subject of the constraint object in ocsf-schema#1756. none to partial.'
+  status: proposed
+- id: M:lifecycle_state:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: lifecycle_state
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: none
+    gap: No lifecycle state on delegation; expiration_time (1.10) bounds validity but cannot record revocation or suspension
+    asks: [ocsf_delegation_lineage]
+  reason: 'OCSF 1.10 adds delegation.expiration_time, which a reader might take for lifecycle state. It is the planned end of validity, not the current state. Coverage unchanged; gap text says why.'
+  status: proposed
+- id: Q:ocsf_delegation_lineage:ocsf110
+  type: ask
+  subject:
+    ask: ocsf_delegation_lineage
+  source: ocsf-1.10
+  proposal:
+    id: ocsf_delegation_lineage
+    publication: ocsf
+    summary: Extend delegation with constraints (purpose, rate, locality, classification) and lifecycle state; require parent_uid where a parent exists; add a root or subtree identifier.
+    proposes: []
+    tracking: [ocsf-schema#1739, ocsf-schema#1756]
+    status: open
+    rationale: OCSF 1.10 added scopes, audience and expiration_time to delegation (ocsf-schema#1705), so per-hop scope, target and TTL now have a place. ocsf-schema#1756 proposes the remaining constraints as a `constraint` object. parent_uid is still optional and there is still no root identifier, so one record without a parent breaks the lineage walk.
+  reason: 'Summary narrowed to what OCSF 1.10 does not cover. Scope, audience and expiration landed in ocsf-schema#1705.'
+  status: proposed
+- id: M:stop_reason:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: stop_reason
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_status', 'attribute:stop_reason_id']
+    asks: [ocsf_stop_reason]
+  reason: 'OCSF 1.10 merges ai_status on the ai_operation profile (ocsf-schema#1704). stop_reason_id carries End of Turn, Token Limit, Tool Use, Session Stop and Content Filter, the five values the field names, plus Sub-Agent Stop. none to covered. The ask stays named so it is referenced by a field.'
+  status: proposed
+- id: Q:ocsf_stop_reason:ocsf110
+  type: ask
+  subject:
+    ask: ocsf_stop_reason
+  source: ocsf-1.10
+  proposal:
+    id: ocsf_stop_reason
+    publication: ocsf
+    summary: Merge the ai_status object on the ai_operation profile; its stop_reason_id carries End of Turn, Token Limit, Tool Use, Session Stop and Content Filter.
+    proposes: []
+    tracking: [ocsf-schema#1704]
+    status: released
+    rationale: Released in OCSF 1.10 (2026-11-20).
+  reason: 'ai_status and stop_reason_id are in the 1.10 tag. proposes emptied because both constructs now resolve at the pin.'
+  status: proposed
+- id: M:llm_refusal:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: llm_refusal
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: partial
+    constructs: ['object:ai_status', 'attribute:stop_reason_id']
+    gap: The Content Filter stop reason marks a filtered completion; no refusal status or reason when the model itself declines and the turn ends normally
+    asks: [ocsf_ai_refusal]
+  reason: 'OCSF 1.10 stop_reason_id has Content Filter, which covers the filtered case only. Mirrors the OpenTelemetry entry, which is partial on finish reasons for the same reason (ask otel_refusal). none to partial, with a new ask in place of the released ocsf_stop_reason.'
+  status: proposed
+- id: Q:ocsf_ai_refusal
+  type: ask
+  subject:
+    ask: ocsf_ai_refusal
+  source: ocsf-1.10
+  proposal:
+    id: ocsf_ai_refusal
+    publication: ocsf
+    summary: Add a refusal indicator and reason to ai_status, distinct from stop_reason_id, so a refusal that ends the turn normally is still visible.
+    proposes: []
+    tracking: []
+    status: proposed
+  reason: 'The OCSF counterpart of otel_refusal. Needed because llm_refusal is a MUST field and its remaining gap must name an ask (tools/validate.py).'
+  status: proposed
+- id: M:tool_name:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_name
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_capability', 'attribute:name']
+  reason: 'OCSF 1.10 adds ai_capability on the ai_operation profile (ocsf-schema#1729); name is "the name of the capability as advertised by its provider". none to covered.'
+  status: proposed
+- id: M:tool_id:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_id
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_capability', 'attribute:uid']
+  reason: 'ai_capability.uid is "the stable identifier of the capability itself ... across invocations", e.g. serving server identity plus capability name. none to covered.'
+  status: proposed
+- id: M:tool_execution_id:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_execution_id
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_capability', 'attribute:transaction_uid']
+  reason: 'ai_capability.transaction_uid is "the capability-layer invocation identifier that correlates a request with its result across events", for MCP the JSON-RPC request id. none to covered.'
+  status: proposed
+- id: M:tool_definition_digest:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_definition_digest
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_capability', 'attribute:desc_fingerprint', 'attribute:input_schema_fingerprint', 'attribute:output_schema_fingerprint', 'attribute:baseline_fingerprint']
+  reason: 'ai_capability carries fingerprints of the description and of the input and output schemas as presented, and baseline_fingerprint for the contract approved at registration, "compared against the contract presented at invocation". none to covered.'
+  status: proposed
+- id: M:tool_type_trust_boundary:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_type_trust_boundary
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: partial
+    constructs: ['object:ai_capability', 'attribute:source_id', 'attribute:transport_id']
+    gap: source_id (MCP, Function, Built-in) and transport_id (stdio, Streamable HTTP, HTTP+SSE) give the mechanism and the transport; no trust-boundary value set (internal, direct-storage, code-execution)
+    asks: [ocsf_ai_tool]
+  reason: 'OCSF 1.10 ai_capability. MCP versus local versus remote is now recordable; the trust-boundary axis the field names is not. none to partial.'
+  status: proposed
+- id: M:mcp_server_identity_primitive:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: mcp_server_identity_primitive
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: partial
+    constructs: ['object:ai_capability', 'attribute:service', 'attribute:transport_id', 'attribute:type_id']
+    gap: type_id has Tool, Resource and Prompt Template only; no sampling, elicitation or roots
+    asks: [ocsf_ai_tool]
+  reason: 'OCSF 1.10 ai_capability: service is the serving system (for MCP, the server), and dst_endpoint the gateway when one sits in the path, so the executing server and the immediate counterparty are separable. type_id lacks the client-side primitives. none to partial.'
+  status: proposed
+- id: M:tool_acl_required_scope:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_acl_required_scope
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: none
+    gap: No required-scope attribute on ai_capability (OCSF 1.10)
+    asks: [ocsf_ai_tool]
+  reason: 'Gap text updated now that ai_capability exists. Coverage unchanged.'
+  status: proposed
+- id: M:tool_call_io:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_call_io
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: partial
+    constructs: ['class:6003', 'object:ai_capability']
+    gap: ai_capability identifies the call but carries no arguments or result
+    asks: [ocsf_ai_tool]
+  reason: 'Gap text updated now that ai_capability exists. Coverage unchanged.'
+  status: proposed
+- id: M:tool_error_exception:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_error_exception
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: covered
+    constructs: ['attribute:status_id', 'attribute:status_detail', 'object:ai_capability', 'attribute:permission_result_id']
+  reason: 'The gap was that the outcome on API Activity is not tied to a tool call. With ai_capability on the same event (OCSF 1.10) it is, and ai_status.permission_result_id records a blocked call as Denied. partial to covered; a reviewer may prefer to keep partial.'
+  status: proposed
+- id: Q:ocsf_ai_tool:ocsf110
+  type: ask
+  subject:
+    ask: ocsf_ai_tool
+  source: ocsf-1.10
+  proposal:
+    id: ocsf_ai_tool
+    publication: ocsf
+    summary: Extend ai_capability (released in OCSF 1.10) with the client-side MCP primitives in type_id (sampling, elicitation, roots), a trust-boundary value set and a required-scope attribute.
+    proposes: ['attribute:tool_trust_boundary']
+    tracking: []
+    status: proposed
+    rationale: ai_capability landed in OCSF 1.10 through ocsf-schema#1729, with name, uid, service, transport, source, transaction_uid and the description, schema and baseline fingerprints. What remains has no upstream issue yet.
+  reason: 'Summary narrowed to what OCSF 1.10 does not cover. tracking emptied because #1729 is merged; status back to proposed until the remainder is filed.'
+  status: proposed
+- id: M:authorization_decision_record:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: authorization_decision_record
+    publication: ocsf
+  source: ocsf-1.10
+  proposal:
+    coverage: partial
+    constructs: ['class:3003', 'object:ai_status', 'attribute:permission_result_id']
+    gap: permission_result_id records Allowed or Denied on the AI operation; no decision object with the policy, the decider or the inputs
+    asks: [ocsf_ai_authorization]
+  reason: 'OCSF 1.10 ai_status.permission_result_id (ocsf-schema#1704). Adds the outcome, not the record. Coverage unchanged.'
+  status: proposed
