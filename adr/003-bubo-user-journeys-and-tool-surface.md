@@ -2,7 +2,7 @@
 
 **Status:** Draft
 **Date:** 2026-11-20
-**Authors:** Gavin Gucwa, Wenyi Li
+**Authors:** Wenyi Li
 
 ---
 
