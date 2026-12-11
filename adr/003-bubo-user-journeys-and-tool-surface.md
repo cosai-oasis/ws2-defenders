@@ -189,6 +189,39 @@ not present past leadership as current). Until they land, `cosai_overview` and
 `graph_schema` state that attendance is not held, and any attendance question gets that
 answer.
 
+#### D4a. Source
+
+Minutes are read from the folder each series commits to its public repository, never
+from Drive (ADR-WS2-001, Data classification). `registry/meeting-series.yaml` already
+names them through `minutes_repo` and `minutes_path`:
+
+| Series | Repository | Folder |
+| --- | --- | --- |
+| TSC | `cosai-oasis/cosai-tsc` | `tsc-meeting-minutes/` |
+| PGB | `cosai-oasis/oasis-open-project` | `pgb-meeting-minutes/` |
+
+On 2026-12-11 the TSC folder held 83 files, from 2024-09-27 to 2026-12-01. Each file is
+read at a pinned commit, as the publications are. A series without `minutes_repo` has no
+minutes, and its attendance stays not held.
+
+#### D4b. What `ingest/minutes.py` extracts
+
+From each file: the meeting date, the **Present**, **Regrets** and **Guests** lists, and
+the **Quorum** line. Each person entry is split into name, organization, role (alternate,
+non-voting, co-chair) and annotations such as "joined 10 min. in" or "left 30 min. in".
+
+The format is not uniform. The 2024-09-27 file uses `## Present:` headings with names on
+the following lines; later files use inline `**Present:**` lines. Each format has a
+fixture in `tests/fixtures/` before the parser lands.
+
+#### D4c. Names and conflicts go to review
+
+A name in the minutes resolves through `people.yaml` like any credit (ADR-WS2-001 D5). A
+name that does not resolve goes to `reports/`, never to a guess (ADR-WS2-001 D6). An
+affiliation in the minutes that no publication attests is kept beside the publication
+evidence and reported, not merged into it. "Bill Stout (AI Alliance non-voting)" in the
+TSC minutes is the known case.
+
 ### D5. What the journeys ask of the graph store
 
 For ADR-WS2-004, the journeys in D1 need the store to answer:
@@ -203,8 +236,76 @@ For ADR-WS2-004, the journeys in D1 need the store to answer:
 - every coverage window a tool reports, so a tool can bound its own answer (UJ-1, UJ-2,
   UJ-6).
 
+Each layer is a named graph built by its own ingest step:
+
+| Named graph | Built by | Needs a key | Optional |
+| --- | --- | --- | --- |
+| `publications` | `ingest.fetch`, `ingest.credits`, `ingest.seed`, `build.graph` | no | no |
+| `citations` | `ingest.citations` | no | no |
+| `maillist` | `ingest.groupsio`, `ingest.maillist`, `build.meetings` | groups.io | yes |
+| `website` | `ingest.website` | no | yes |
+| `calendar` | `ingest.calendar` | groups.io | yes |
+| `minutes` (planned, D4) | `ingest.minutes` | no | yes |
+| `riskmap` (planned, D6) | the Risk Map generator | no | yes |
+
+Minutes get a named graph of their own rather than joining `maillist`, because the store
+partitions by provenance (ADR-WS2-001): a meeting the mail announced and the same meeting
+the minutes record are two sources, kept apart and compared, not merged.
+
+The planned Risk Map family (D6) adds three requirements: following a chain of mapping
+links (a control to a D3FEND technique to the risks mapped to it), labeling each result
+as asserted or inferred, and comparing two Risk Map versions.
+
 Whether any journey needs OWL reasoning beyond what the build already materializes is left
 to ADR-WS2-004.
+
+### D6. The Risk Map tool family is planned, not yet on the surface
+
+A proposed family of Risk Map tools, organized in eleven families, exposes the CoSAI Risk
+Map (controls, risks, components and personas from the `secure-ai-tooling` YAML) and links
+it to the publication, people and meeting layers above. None is registered in `server.py`
+at `1b2a6a1`, so none appears in D2. The family is recorded here because its queries
+shape ADR-WS2-004 (D5).
+
+#### D6a. Journeys
+
+Under D2's rule, each family serves a journey before its tools join the surface:
+
+| Journey | Who | Families |
+| --- | --- | --- |
+| UJ-8 Explore the Risk Map | anyone new to the Risk Map | catalog and navigation; versions and identifiers |
+| UJ-9 Assess a deployment | a security architect | topology and attack paths; deployment assessment; supply-chain integrity and identity |
+| UJ-10 Find the gaps | a defender or Risk Map maintainer | gap and coverage analysis; versions and identifiers |
+| UJ-11 Map to other frameworks | a compliance or governance lead | cross-framework translation |
+| UJ-12 Detect and respond | a detection engineer or incident responder | telemetry and detection; incidents and response |
+| UJ-13 Apply the guidance | an implementer | guidance; people and provenance |
+
+Each journey gets golden questions in the notebook before its tools are built.
+
+#### D6b. Refusals shared by the family
+
+- **No minted ids.** Risk Map ids come only from the YAML. A tool rejects an id the YAML
+  does not hold and never invents one (ADR-WS2-001 D7).
+- **Inferred is labeled.** Every mapping link carries its SKOS strength (`exactMatch`,
+  `closeMatch`, `broadMatch`) and whether it is asserted in the YAML or inferred. An
+  inferred link is never reported as asserted.
+- **Versions are pinned.** Each external framework link names the framework version it
+  was made against. A result never mixes two versions of one framework.
+- **Absence is not a finding.** A gap tool reports what the YAML lacks, not what the
+  world lacks: a risk with no mapped control is "no control in the Risk Map", not "no
+  control exists".
+
+#### D6c. Sources it adds
+
+Most families need sources bubo does not ingest yet: the Risk Map YAML itself, MITRE
+D3FEND, ATT&CK and ATLAS, NIST AI RMF and CSF, OWASP Top 10 for LLMs, the EU AI Act,
+SPDX 3.x, OpenCRE, and OCSF and OpenTelemetry for the telemetry family. Each is Ingest
+work, pinned to a version, and each needs its own row in D5 before the family that reads
+it is built.
+
+The figures in the proposal were taken at `secure-ai-tooling` PR #507 head `c84fccb`. That
+PR has since merged at `e696108`; counts are re-taken from the merged YAML when the
+generator is pinned.
 
 ## Alternatives Considered
 
@@ -241,7 +342,12 @@ to ADR-WS2-004.
 
 - **Evals:** one test per golden question, checking the tools reached; one test per row of
   the D3 table, checking the refusal.
-- **Ingest:** minutes parsing for UJ-7, and the three reserved tools in D4.
+- **Ingest:** `ingest/minutes.py` for UJ-7 (D4a to D4c), with a fixture per minutes
+  format; then the three reserved tools in D4.
+- **Ingest:** the Risk Map generator and the framework sources in D6c, each pinned.
+- **Pipeline:** golden questions for UJ-8 to UJ-13 before their tools are built, and a
+  row in D2 for each Risk Map tool as it lands.
+- **Evals:** one test per shared refusal in D6b.
 - **ADR-WS2-004:** the graph store, from the requirements in D5.
 - **This ADR:** re-check D2 against `server.py` whenever a tool is added or removed, and
   record the new commit.
