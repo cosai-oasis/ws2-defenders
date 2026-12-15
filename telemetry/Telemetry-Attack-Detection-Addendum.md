@@ -7,6 +7,43 @@
 
 ---
 
+## Table of Contents
+
+<!-- BEGIN GENERATED: toc -->
+- [1. Field Tables](#1-field-tables)
+  - [1.1 Identifiers, trace context and model identity](#11-identifiers-trace-context-and-model-identity)
+  - [1.2 Content, trust, verdicts and their availability](#12-content-trust-verdicts-and-their-availability)
+  - [1.3 Tool calls and policy decisions](#13-tool-calls-and-policy-decisions)
+  - [1.4 Memory and retrieval](#14-memory-and-retrieval)
+  - [1.5 Orchestration](#15-orchestration)
+  - [1.6 Identity, provenance and inventory](#16-identity-provenance-and-inventory)
+  - [1.7 Training data and training infrastructure](#17-training-data-and-training-infrastructure)
+- [2. Correlation Patterns](#2-correlation-patterns)
+  - [2.1 Entry: input arrives](#21-entry-input-arrives)
+  - [2.2 Decision: model, authorization and identity](#22-decision-model-authorization-and-identity)
+  - [2.3 Action: tool calls and execution](#23-action-tool-calls-and-execution)
+  - [2.4 Persistence: memory, background tasks and configuration](#24-persistence-memory-background-tasks-and-configuration)
+  - [2.5 Egress: data leaves](#25-egress-data-leaves)
+  - [2.6 Telemetry plane](#26-telemetry-plane)
+  - [2.7 Coverage](#27-coverage)
+- [3. Attack & Incident Inventory](#3-attack--incident-inventory)
+  - [3.1 Attack ID scheme](#31-attack-id-scheme)
+  - [3.2 Real-world attack vectors](#32-real-world-attack-vectors)
+  - [3.3 CoSAI WS2: AI Incident Response case studies](#33-cosai-ws2-ai-incident-response-case-studies)
+  - [3.4 Agents of Chaos (arXiv:2602.20021): live red-team case studies](#34-agents-of-chaos-arxiv260220021-live-red-team-case-studies)
+  - [3.5 Attack taxonomy (MITRE ATLAS is canonical)](#35-attack-taxonomy-mitre-atlas-is-canonical)
+  - [3.6 Attack inventory → MITRE ATLAS technique mapping](#36-attack-inventory--mitre-atlas-technique-mapping)
+- [4. Tiering Rationale](#4-tiering-rationale)
+  - [4.1 By step](#41-by-step)
+  - [4.2 The telemetry plane](#42-the-telemetry-plane)
+  - [4.3 Asserted fields and unresolved claims](#43-asserted-fields-and-unresolved-claims)
+- [References](#references)
+  - [Primary sources (attack corpus & taxonomy)](#primary-sources-attack-corpus--taxonomy)
+  - [Real-world attack primary sources](#real-world-attack-primary-sources)
+  - [Standards & frameworks](#standards--frameworks)
+  - [Other sources](#other-sources)
+<!-- END GENERATED: toc -->
+
 This addendum holds the evidence behind the RFC's field catalog and the detections the fields make possible. It is generated from the data in `build-telemetry/data/`, and the tables of [RFC §6](CoSAI-AI-Telemetry-RFC.md#6-field-catalog) are a projection of it.
 
 Five kinds of record appear here, and each links to the others. **Attacks** are documented instances: executed attacks, resisted attempts and failures, each traceable to a primary source ([§3](#3-attack--incident-inventory)). An attack's row cites that source and names the CoSAI Risk Map [[23]](#standards--frameworks) **risks** it realizes and the **components** it involved. It also lists the fields whose records the instance contains.

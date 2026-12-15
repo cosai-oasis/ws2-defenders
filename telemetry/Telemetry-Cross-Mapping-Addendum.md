@@ -7,6 +7,52 @@
 
 ---
 
+## Table of Contents
+
+<!-- BEGIN GENERATED: toc -->
+- [How this addendum is organized](#how-this-addendum-is-organized)
+- [1. OCSF](#1-ocsf)
+  - [1.1 What it is, and the version mapped](#11-what-it-is-and-the-version-mapped)
+  - [1.2 Correspondence](#12-correspondence)
+  - [1.3 Gaps](#13-gaps)
+  - [1.4 Asks](#14-asks)
+  - [1.5 What it contributes](#15-what-it-contributes)
+  - [1.6 Divergences and open items](#16-divergences-and-open-items)
+- [2. OpenTelemetry](#2-opentelemetry)
+  - [2.1 What it is, and the version mapped](#21-what-it-is-and-the-version-mapped)
+  - [2.2 Correspondence](#22-correspondence)
+  - [2.3 Gaps](#23-gaps)
+  - [2.4 Asks](#24-asks)
+  - [2.5 What it contributes](#25-what-it-contributes)
+  - [2.6 Divergences and open items](#26-divergences-and-open-items)
+  - [2.7 Signal selection: traces, events/logs, metrics](#27-signal-selection-traces-eventslogs-metrics)
+  - [2.8 Context propagation, sampling, privacy and canonicalization](#28-context-propagation-sampling-privacy-and-canonicalization)
+- [3. AITF](#3-aitf)
+  - [3.1 What it is, and the version mapped](#31-what-it-is-and-the-version-mapped)
+  - [3.2 Correspondence](#32-correspondence)
+  - [3.3 Gaps](#33-gaps)
+  - [3.4 Path to OCSF and OpenTelemetry](#34-path-to-ocsf-and-opentelemetry)
+- [4. OWASP AOS](#4-owasp-aos)
+  - [4.1 What it is, and the version mapped](#41-what-it-is-and-the-version-mapped)
+  - [4.2 Correspondence](#42-correspondence)
+  - [4.3 Gaps](#43-gaps)
+  - [4.4 Asks](#44-asks)
+  - [4.5 What it contributes](#45-what-it-contributes)
+  - [4.6 Divergences and open items](#46-divergences-and-open-items)
+- [5. ODIS](#5-odis)
+  - [5.1 What it is, and the version mapped](#51-what-it-is-and-the-version-mapped)
+  - [5.2 Correspondence](#52-correspondence)
+  - [5.3 Notes on the mapping](#53-notes-on-the-mapping)
+- [6. NIST CSF, AI RMF and ISO/IEC 42001](#6-nist-csf-ai-rmf-and-isoiec-42001)
+  - [6.1 What they are, and the versions mapped](#61-what-they-are-and-the-versions-mapped)
+  - [6.2 Correspondence](#62-correspondence)
+  - [6.3 Asks](#63-asks)
+- [References](#references)
+  - [Primary sources (attack corpus & taxonomy)](#primary-sources-attack-corpus--taxonomy)
+  - [Standards & frameworks](#standards--frameworks)
+  - [Other sources](#other-sources)
+<!-- END GENERATED: toc -->
+
 ## How this addendum is organized
 
 This addendum maps the field set onto the specifications that carry security telemetry, and states what each would need to carry the rest. **OCSF** and **OpenTelemetry** are its two target audiences, in that order: OCSF is how a SIEM consumes the telemetry, OpenTelemetry how instrumentation emits it. **AITF** is the bridge: it emits to both today and stages the changes proposed to the other two. The remaining sections are cross references, included for completeness.
@@ -43,7 +89,7 @@ For OCSF, OpenTelemetry, AITF and ODIS the correspondence and the asks are gener
 <!-- BEGIN GENERATED: xm summary -->
 | Publication | Covered | Partial | None | Out of scope | Asks |
 | :------------------ | ---: | ---: | ---: | ---: | :------------------ |
-| OCSF | 10 | 32 | 60 | 0 | 36: 8 open, 28 proposed |
+| OCSF | 10 | 32 | 60 | 0 | 37: 9 open, 28 proposed |
 | OpenTelemetry | 21 | 21 | 41 | 19 | 31: 1 open, 30 proposed |
 | AITF | 90 | 11 | 1 | 0 | none |
 | ODIS | 44 | 4 | 0 | 54 | none |
@@ -102,11 +148,11 @@ OCSF 1.9.0 already carries an `ai_operation` profile on API Activity (6003): `ai
 | [Input Source / Channel](Telemetry-Attack-Detection-Addendum.md#f-input-source-channel) | MUST | none |  | No per-segment input source on message_context. | [ocsf_input_segment_source](#ask-ocsf-input-segment-source) |
 | [Input Trust Classification](Telemetry-Attack-Detection-Addendum.md#f-input-trust-classification) | MUST | partial | `class:2004` | No trust-provenance enum. | [ocsf_trust_level](#ask-ocsf-trust-level) |
 | [Source host / IP + request metadata](Telemetry-Attack-Detection-Addendum.md#f-source-host-ip-request-metadata) | MUST | covered | `attribute:src_endpoint` |  |  |
-| [Guardrail (Input) Verdict](Telemetry-Attack-Detection-Addendum.md#f-guardrail-input-verdict) | MUST | partial | `class:2004` | No guardrail-verdict object. | [ocsf_ai_guardrail](#ask-ocsf-ai-guardrail) |
+| [Guardrail (Input) Verdict](Telemetry-Attack-Detection-Addendum.md#f-guardrail-input-verdict) | MUST | partial | `class:2004` | No guardrail-verdict object; the agent cannot be named at the root of a Finding. The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings). | [ocsf_ai_guardrail](#ask-ocsf-ai-guardrail), [ocsf_ai_operation_findings](#ask-ocsf-ai-operation-findings) |
 | [Response / Model Output](Telemetry-Attack-Detection-Addendum.md#f-response-model-output) | MUST | partial | `object:message_context`, `attribute:response_text` | No content hash or redaction flag. | [ocsf_message_context_content](#ask-ocsf-message-context-content) |
 | [Output Egress Destination](Telemetry-Attack-Detection-Addendum.md#f-output-egress-destination) | MUST | partial | `class:http_activity`, `class:network_activity` | No link from model output to the egress channel or recipient. | [ocsf_egress_correlation](#ask-ocsf-egress-correlation) |
 | [Citations / Source Attribution](Telemetry-Attack-Detection-Addendum.md#f-citations-source-attribution) | MUST | none |  | No citation, and no resolution of a citation against retrieval. | [ocsf_citations](#ask-ocsf-citations) |
-| [Guardrail (Output) Verdict](Telemetry-Attack-Detection-Addendum.md#f-guardrail-output-verdict) | MUST | partial | `class:2004` | No guardrail-verdict object. | [ocsf_ai_guardrail](#ask-ocsf-ai-guardrail) |
+| [Guardrail (Output) Verdict](Telemetry-Attack-Detection-Addendum.md#f-guardrail-output-verdict) | MUST | partial | `class:2004` | No guardrail-verdict object; the agent cannot be named at the root of a Finding. The agent the verdict concerns goes in `evidences[].ai_agent`; ai_operation does not apply to Findings (ask ocsf_ai_operation_findings). | [ocsf_ai_guardrail](#ask-ocsf-ai-guardrail), [ocsf_ai_operation_findings](#ask-ocsf-ai-operation-findings) |
 | [LLM Refusal](Telemetry-Attack-Detection-Addendum.md#f-llm-refusal) | MUST | none |  | No refusal status or reason; the Content Filter stop reason proposed in. | [ocsf_stop_reason](#ask-ocsf-stop-reason) |
 | [Content Modality & Attachment Identity](Telemetry-Attack-Detection-Addendum.md#f-content-modality-attachment-identity) | MUST | none |  | No attachment identity. | [ocsf_message_context_content](#ask-ocsf-message-context-content) |
 | [Attribute Source / Trusted-Provenance Marking](Telemetry-Attack-Detection-Addendum.md#f-attribute-source-trusted-provenance-marking) | MUST | none |  | No attribute-provenance marking. | [ocsf_attribute_source](#ask-ocsf-attribute-source) |
@@ -223,6 +269,8 @@ The table states each gap. Two need more than a cell.
 <a id="ask-ocsf-ai-agent-activity"></a>**`ocsf_ai_agent_activity`** (open; [ocsf-schema#1640](https://github.com/ocsf/ocsf-schema/issues/1640)). Ratify an AI Agent Activity class (proposed as 9001) for agent-originated control-plane events: inter-agent messages, background tasks, loop and resource aggregates, capability changes. *Closes:* [Inter-Agent Message](Telemetry-Attack-Detection-Addendum.md#f-inter-agent-message) (MUST, 6 instances), [Background / Scheduled Task Event](Telemetry-Attack-Detection-Addendum.md#f-background-scheduled-task-event) (MUST, 3 instances), [Loop / Step-Count Signal](Telemetry-Attack-Detection-Addendum.md#f-loop-step-count-signal) (MUST, 5 instances), [Resource-Consumption Aggregate](Telemetry-Attack-Detection-Addendum.md#f-resource-consumption-aggregate) (MUST, 4 instances) and [Capability-Set Change Event](Telemetry-Attack-Detection-Addendum.md#f-capability-set-change-event) (MUST, 4 instances). Draft ocsf-schema#1754 adds an AI Agent Activity class as 6009 in Application Activity, not 9001. Its nine activities follow agent hook points, and it carries none of the five fields: Subagent Start and Stop have no attributes, so they record no sender, receiver, content, channel or step count, and no activity covers scheduled tasks, resource totals or capability changes.
 
 <a id="ask-ocsf-ai-authorization"></a>**`ocsf_ai_authorization`** (open; [ocsf-schema#1756](https://github.com/ocsf/ocsf-schema/issues/1756)). Add an ai_authorization object (decision, reason, code, deciding authority, rule, obligations, budget accounting and the principal or subtree join key). *Closes:* [Authorization Decision Record](Telemetry-Attack-Detection-Addendum.md#f-authorization-decision-record) (MUST, 9 instances), [Policy Reason Code](Telemetry-Attack-Detection-Addendum.md#f-policy-reason-code) (MAY, 0 instances) and [Resource-Consumption Aggregate](Telemetry-Attack-Detection-Addendum.md#f-resource-consumption-aggregate) (MUST, 4 instances). The budget accounting is the consumption side of the `constraint` object ocsf-schema#1756 proposes on delegation.
+
+<a id="ask-ocsf-ai-operation-findings"></a>**`ocsf_ai_operation_findings`** (open; [ocsf-schema#1854](https://github.com/ocsf/ocsf-schema/issues/1854) [ocsf-schema#1855](https://github.com/ocsf/ocsf-schema/issues/1855)). Apply the ai_operation profile to the Findings category so a Detection Finding can carry ai_agent (and ai_model, delegation) at the root, with a class-level description scoping ai_agent to the agent the finding is about; until then use evidences[].ai_agent. *Closes:* [Guardrail (Input) Verdict](Telemetry-Attack-Detection-Addendum.md#f-guardrail-input-verdict) (MUST, 8 instances) and [Guardrail (Output) Verdict](Telemetry-Attack-Detection-Addendum.md#f-guardrail-output-verdict) (MUST, 5 instances).
 
 <a id="ask-ocsf-stop-reason"></a>**`ocsf_stop_reason`** (open; [ocsf-schema#1704](https://github.com/ocsf/ocsf-schema/pull/1704)). Merge the ai_status object on the ai_operation profile; its stop_reason_id carries End of Turn, Token Limit, Tool Use, Session Stop and Content Filter. *Closes:* [Stop Reason](Telemetry-Attack-Detection-Addendum.md#f-stop-reason) (MUST, 3 instances) and [LLM Refusal](Telemetry-Attack-Detection-Addendum.md#f-llm-refusal) (MUST, 9 instances).
 

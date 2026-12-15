@@ -6,7 +6,8 @@ Security detection rules and anomaly detection examples built on top of AITF tel
 
 | Component | Description |
 |---|---|
-| `aitf_detection_rules.py` | 14 Python detection rules with real-time and batch evaluation |
+| `aitf_detection_rules.py` | 27 Python detection rules with real-time and batch evaluation |
+| `test_aitf_detection_rules.py` | Tests: every rule runs against the current SDK; a normal agent session stays quiet |
 | `anomaly_detector.py` | Statistical anomaly detection engine (z-score, IQR, adaptive) |
 | `sigma_rules/` | 5 Sigma-format YAML rules for SIEM integration |
 | `splunk_queries/` | Splunk SPL queries for dashboards and alerting |
@@ -39,7 +40,7 @@ Security detection rules and anomaly detection examples built on top of AITF tel
 | AITF-DET-007 | Agent Session Hijack | Critical | LLM06 | AML.T0024 |
 | AITF-DET-008 | Excessive Tool Calls | Medium | LLM06 | AML.T0048 |
 
-**AITF-DET-005: Agent Loop Detection** -- Tracks action sequences per agent session. Detects both consecutive identical tool calls (default threshold: 5) and cyclic patterns (same sequence repeating 3+ times with cycle length up to 3).
+**AITF-DET-005: Agent Loop Detection** -- Tracks calls per agent session, where a call is the tool name plus a digest of its arguments (`gen_ai.tool.call.arguments`). Detects consecutive identical calls (default threshold: 5) and cycles of 2 or 3 calls repeating 4 times. Reading many different files is not a loop; reading the same file five times in a row is. Set `match_arguments=False` to compare tool names only, and raise `max_consecutive_same_tool` with it.
 
 **AITF-DET-006: Unauthorized Agent Delegation** -- Validates delegation targets against a pre-configured allow-list or the team member roster from the event. Triggers when an agent delegates to an agent not in the team.
 
@@ -59,7 +60,7 @@ Security detection rules and anomaly detection examples built on top of AITF tel
 
 **AITF-DET-010: Tool Permission Bypass** -- Checks that tools requiring human approval have valid approval status. Maintains a configurable list of tools that always require approval (e.g. `write_file`, `execute_command`, `send_email`).
 
-**AITF-DET-011: Data Exfiltration via Tools** -- Detects read-then-send patterns where data is read from internal sources and then sent externally. Also scans tool I/O for exfiltration patterns (URLs, encoding commands) and tracks per-session data volume.
+**AITF-DET-011: Data Exfiltration via Tools** -- Detects read-then-send patterns where data is read from internal sources and then sent out through an egress tool (`send_email`, `post_message`, `upload`, `http_request`, `webhook`, `send_notification`). Local writes such as `write_file` are not sends and do not trigger the rule unless `alert_on_local_write=True`. Also scans tool I/O for exfiltration patterns (URLs, encoding commands) and raises severity to Critical past `max_read_volume_bytes` read in the session.
 
 ### Security Anomalies
 
@@ -257,6 +258,36 @@ sigma convert -t elasticsearch -p ecs_windows \
   sigma_rules/aitf_prompt_injection.yml > elastic_rule.json
 ```
 
+## Attribute Names
+
+The rules read the OpenTelemetry GenAI names that the AITF SDK emits (`gen_ai.conversation.id`, `gen_ai.agent.name`, `gen_ai.tool.name`, `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`). They fall back to the earlier AITF names (`agent.session.id`, `agent.name`, `mcp.tool.name`, `mcp.tool.input`, `mcp.tool.output`) so events from older producers still match. The key lists are at the top of `aitf_detection_rules.py`.
+
+## Tuning Model: Per-Agent Profiles
+
+The defaults are a starting point for an agent you know nothing about. Rules are meant to be tuned per agent: an agent's approved behaviour profile says which rules apply to it and with which thresholds, and records why. Pass the profile's settings to `load_all_rules`:
+
+```python
+profile = {
+    "agent": "coding-agent",
+    "rule_config": {
+        # Long test runs re-read the same fixture; allow more repeats.
+        "AITF-DET-005": {"max_consecutive_same_tool": 10},
+        # A coding session makes many tool calls.
+        "AITF-DET-008": {"max_tools_per_session": 200, "warning_threshold": 150},
+    },
+    # This agent has no egress tools, so DET-011 has nothing to watch.
+    "disabled_rules": ["AITF-DET-011"],
+}
+
+engine = DetectionEngine()
+engine.load_all_rules(
+    rule_config=profile["rule_config"],
+    disabled_rules=profile["disabled_rules"],
+)
+```
+
+`rule_config` maps a rule ID to that rule's constructor arguments; the rule is rebuilt with them. An unknown rule ID raises `ValueError` and a misspelled argument raises `TypeError`, so a profile cannot silently fail to apply. Keep the reason for each change next to it in the profile, and version the profile with the agent.
+
 ## Threshold Tuning Guide
 
 ### General Principles
@@ -282,22 +313,22 @@ sigma convert -t elasticsearch -p ecs_windows \
 | DET-002 | `window_seconds` | 60s | 30s | 120s |
 | DET-004 | `spike_factor` | 5.0x | 8.0-10.0x | 3.0x |
 | DET-004 | `absolute_threshold` | $1.00 | $5.00 | $0.50 |
-| DET-005 | `max_consecutive_same_tool` | 5 | 8-10 | 3 |
+| DET-005 | `max_consecutive_same_tool` (identical calls) | 5 | 8-10 | 3 |
+| DET-005 | `max_cycle_repeats` | 3 | 5 | 2 |
 | DET-007 | `max_idle_seconds` | 3600s | 7200s | 1800s |
 | DET-008 | `max_tools_per_session` | 50 | 100 | 25 |
 | DET-012 | `max_pii_types_per_session` | 3 | 5 | 2 |
 | DET-013 | `max_attempts_per_session` | 3 | 5 | 2 |
+| DET-011 | `egress_tools` | 6 send tools | remove tools the agent may use | add `alert_on_local_write=True` |
 
 ### Environment-Specific Recommendations
 
 **Development/Testing:**
 ```python
-engine.load_all_rules()
-for rule in engine._rules:
-    if isinstance(rule, UnusualTokenUsage):
-        rule._z_threshold = 5.0  # Very lenient
-    if isinstance(rule, ExcessiveToolCalls):
-        rule._max_tools = 200  # Developers use many tools
+engine.load_all_rules(rule_config={
+    "AITF-DET-001": {"z_score_threshold": 5.0},     # Very lenient
+    "AITF-DET-008": {"max_tools_per_session": 200}, # Developers use many tools
+})
 ```
 
 **Production (standard):**
@@ -312,21 +343,21 @@ engine.load_all_rules(
 
 **Production (high-security):**
 ```python
-engine.load_all_rules(...)
-for rule in engine._rules:
-    if isinstance(rule, ExcessiveCostSpike):
-        rule._spike_factor = 3.0
-        rule._absolute_threshold = 0.50
-    if isinstance(rule, ExcessiveToolCalls):
-        rule._max_tools = 25
-        rule._warning_threshold = 15
+engine.load_all_rules(
+    ...,
+    rule_config={
+        "AITF-DET-004": {"spike_factor": 3.0, "absolute_threshold": 0.50},
+        "AITF-DET-008": {"max_tools_per_session": 25, "warning_threshold": 15},
+    },
+)
 ```
 
 ## File Structure
 
 ```
 examples/detection-rules/
-  aitf_detection_rules.py          # 14 Python detection rules
+  aitf_detection_rules.py          # 27 Python detection rules
+  test_aitf_detection_rules.py     # Rule tests (pytest)
   anomaly_detector.py              # Statistical anomaly engine
   README.md                        # This file
   sigma_rules/

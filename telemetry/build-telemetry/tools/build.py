@@ -9,7 +9,8 @@ between GENERATED markers), §3.2 to §3.4 inventory
 tables, §3.6 ATLAS table and the attack-source reference list; RFC §6 field
 tables, which link to each field's AD entry, and the tier totals the RFC states; XM's
 pins table, asks summary, per-step correspondence tables and ask lists, from
-data/mapping.yaml and data/sources.yaml. Then the explorer page,
+data/mapping.yaml and data/sources.yaml; and the table of contents of each
+document, from its own headings. Then the explorer page,
 telemetry/risk-map-explorer.html (tools/build_explorer.py).
 Everything else in both documents is hand-written and left untouched.
 
@@ -281,6 +282,18 @@ def markers(text, key, body):
     return pre + begin + '\n' + '\n'.join(body) + '\n' + end + post
 
 
+TOC_TITLE = 'Table of Contents'
+
+
+def toc(text):
+    """The table of contents (between GENERATED markers): every ## and ### heading, as written."""
+    out = []
+    for m in re.finditer(r'^(##|###) (.+)$', text, re.M):
+        if m[2] != TOC_TITLE:
+            out.append(f"{'  ' * (len(m[1]) - 2)}- [{m[2]}](#{gh_anchor(m[2])})")
+    return markers(text, 'toc', out)
+
+
 def ad_asserted():
     """AD §4.3: the fields whose origin is asserted, in catalog order."""
     out = []
@@ -306,7 +319,7 @@ def build_ad(text):
     n = splice(lines, r'^### 3\.6 ', r'^## 4\.',
                lambda m: table(at['header'], [atlas_row(attacks[i]) for i in at['attacks']]))
     assert n == 1, n
-    return attack_references('\n'.join(lines))
+    return toc(attack_references('\n'.join(lines)))
 
 
 def attack_references(text):
@@ -341,7 +354,7 @@ def build_rfc(text):
     n = splice(lines, r'^### (6\.\d+) ', r'^## 7\.',
                lambda m: table(st[m[1]]['rfc_header'], [rfc_field_row(fields[i]) for i in st[m[1]]['fields']]))
     assert n == len(st), n
-    return '\n'.join(lines)
+    return toc('\n'.join(lines))
 
 
 # ---------------------------------------------------------------- XM
@@ -454,7 +467,7 @@ RANK_STRENGTH = {'MUST': 3, 'SHOULD': 2, 'MAY': 1}
 
 def build_xm(text):
     if mapping is None or '<!-- BEGIN GENERATED: xm pins -->' not in text:
-        return text   # XM not yet restructured to carry generated regions
+        return toc(text)   # XM not yet restructured to carry generated regions
     text = markers(text, 'xm pins', xm_pins())
     text = markers(text, 'xm summary', xm_summary())
     for pub in XM_PUBS:
@@ -463,7 +476,7 @@ def build_xm(text):
     for pub in ('ocsf', 'otel'):
         if f'<!-- BEGIN GENERATED: xm asks {pub} -->' in text:
             text = markers(text, f'xm asks {pub}', xm_asks(pub))
-    return text
+    return toc(text)
 
 
 # ---------------------------------------------------------------- main
