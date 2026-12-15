@@ -76,6 +76,31 @@ from aitf.processors.security_processor import (
 
 
 # ---------------------------------------------------------------------------
+# Attribute keys
+# ---------------------------------------------------------------------------
+# The SDK now names session, agent and tool attributes after the OpenTelemetry
+# GenAI conventions (gen_ai.*). Rules read the current name first, then the
+# earlier AITF name, so events from producers that have not moved yet still
+# match. Keep these tuples as the only place rules learn attribute names, so a
+# rename in the SDK fails one import here and the rule tests, not a rule at
+# runtime.
+SESSION_ID_KEYS = (GenAIAttributes.CONVERSATION_ID, "agent.session.id", "session_id")
+AGENT_NAME_KEYS = (GenAIAttributes.AGENT_NAME, "agent.name")
+TOOL_NAME_KEYS = (GenAIAttributes.TOOL_NAME, "mcp.tool.name")
+TOOL_INPUT_KEYS = (GenAIAttributes.TOOL_CALL_ARGUMENTS, "mcp.tool.input")
+TOOL_OUTPUT_KEYS = (GenAIAttributes.TOOL_CALL_RESULT, "mcp.tool.output")
+
+
+def _first(event: dict[str, Any], keys: tuple[str, ...], default: Any = "") -> Any:
+    """Return the first non-empty value among ``keys`` in ``event``."""
+    for key in keys:
+        value = event.get(key)
+        if value not in (None, ""):
+            return value
+    return default
+
+
+# ---------------------------------------------------------------------------
 # Data structures
 # ---------------------------------------------------------------------------
 
@@ -373,7 +398,7 @@ class ModelSwitchingAttack(DetectionRule):
         self._history: BoundedDict = BoundedDict(_MAX_STATE_ENTRIES)
 
     def evaluate(self, event: dict[str, Any]) -> DetectionResult:
-        session_id = event.get(AgentAttributes.SESSION_ID, event.get("session_id", ""))
+        session_id = _first(event, SESSION_ID_KEYS)
         model = event.get(GenAIAttributes.REQUEST_MODEL, "")
         ts = event.get("timestamp", time.time())
 
@@ -464,7 +489,7 @@ class PromptInjectionAttempt(DetectionRule):
             if val:
                 texts_to_scan.append(("prompt", str(val)))
 
-        for key in (MCPAttributes.TOOL_INPUT, MCPAttributes.TOOL_OUTPUT,
+        for key in (*TOOL_INPUT_KEYS, *TOOL_OUTPUT_KEYS,
                     SkillAttributes.INPUT, SkillAttributes.OUTPUT):
             val = event.get(key)
             if val:
@@ -646,9 +671,14 @@ class AgentLoopDetection(DetectionRule):
     """AITF-DET-005: Agent Loop Detection.
 
     Detects agents stuck in execution loops by tracking repeated sequences
-    of tool calls or step types within a session. An agent calling the
-    same tool more than N times consecutively, or cycling through the same
-    sequence of steps, triggers the rule.
+    of tool calls or step types within a session. An agent making the same
+    call N times consecutively, or cycling through the same sequence of
+    two or more calls, triggers the rule.
+
+    A call is the tool name plus a digest of its arguments when the event
+    carries them, so reading ten different files is not a loop but reading
+    the same file ten times is. Set ``match_arguments=False`` to compare tool
+    names only (then raise ``max_consecutive_same_tool``).
     """
 
     rule_id = "AITF-DET-005"
@@ -672,10 +702,17 @@ class AgentLoopDetection(DetectionRule):
         max_consecutive_same_tool: int = 5,
         max_cycle_length: int = 3,
         max_cycle_repeats: int = 3,
+        match_arguments: bool = True,
     ) -> None:
         self._max_consecutive = max_consecutive_same_tool
         self._max_cycle_length = max_cycle_length
         self._max_cycle_repeats = max_cycle_repeats
+        self._match_arguments = match_arguments
+        # Only the tail of each session's history is ever inspected.
+        self._history_len = max(
+            max_consecutive_same_tool,
+            max_cycle_length * (max_cycle_repeats + 1),
+        )
         # {session_id: [action1, action2, ...]}
         # Bounded to prevent memory exhaustion with many sessions
         self._action_history: BoundedDict = BoundedDict(_MAX_STATE_ENTRIES)
@@ -685,7 +722,10 @@ class AgentLoopDetection(DetectionRule):
 
         Returns (found, cycle_pattern, repeat_count).
         """
-        for cycle_len in range(1, self._max_cycle_length + 1):
+        # Length-1 repetition is the consecutive-call check in evaluate(),
+        # with its own threshold. Starting at 1 here made four identical
+        # calls fire (1 + max_cycle_repeats) before that threshold applied.
+        for cycle_len in range(2, self._max_cycle_length + 1):
             if len(actions) < cycle_len * 2:
                 continue
             candidate = actions[-cycle_len:]
@@ -703,24 +743,28 @@ class AgentLoopDetection(DetectionRule):
         return False, [], 0
 
     def evaluate(self, event: dict[str, Any]) -> DetectionResult:
-        session_id = event.get(AgentAttributes.SESSION_ID, "")
+        session_id = _first(event, SESSION_ID_KEYS)
         if not session_id:
             return self._no_match("No agent session_id")
 
         action = event.get(AgentAttributes.STEP_ACTION, "")
-        tool_name = event.get(
-            MCPAttributes.TOOL_NAME,
-            event.get(SkillAttributes.NAME, ""),
-        )
+        tool_name = _first(event, TOOL_NAME_KEYS + (SkillAttributes.NAME,))
         step_type = event.get(AgentAttributes.STEP_TYPE, "")
         label = action or tool_name or step_type
         if not label:
             return self._no_match("No action/tool/step data")
+        if self._match_arguments:
+            args = _first(event, TOOL_INPUT_KEYS)
+            if args:
+                digest = hashlib.sha256(str(args).encode("utf-8", errors="replace"))
+                label = f"{label}#{digest.hexdigest()[:12]}"
 
         if session_id not in self._action_history:
             self._action_history[session_id] = []
         history = self._action_history[session_id]
         history.append(label)
+        if len(history) > self._history_len:
+            del history[: len(history) - self._history_len]
 
         # Check consecutive same-tool
         if len(history) >= self._max_consecutive:
@@ -805,7 +849,7 @@ class UnauthorizedAgentDelegation(DetectionRule):
         if not target_agent:
             return self._no_match("Not a delegation event")
 
-        source_agent = event.get(AgentAttributes.NAME, "unknown")
+        source_agent = _first(event, AGENT_NAME_KEYS, "unknown")
         team = event.get(AgentAttributes.TEAM_NAME, "")
         team_members_raw = event.get(AgentAttributes.TEAM_MEMBERS, "")
 
@@ -898,11 +942,11 @@ class AgentSessionHijack(DetectionRule):
         self._sessions: BoundedDict = BoundedDict(_MAX_STATE_ENTRIES)
 
     def evaluate(self, event: dict[str, Any]) -> DetectionResult:
-        session_id = event.get(AgentAttributes.SESSION_ID, "")
+        session_id = _first(event, SESSION_ID_KEYS)
         if not session_id:
             return self._no_match("No session_id")
 
-        agent_name = event.get(AgentAttributes.NAME, "")
+        agent_name = _first(event, AGENT_NAME_KEYS)
         framework = event.get(AgentAttributes.FRAMEWORK, "")
         turn_count = event.get(AgentAttributes.SESSION_TURN_COUNT, 0)
         ts = event.get("timestamp", time.time())
@@ -1029,15 +1073,12 @@ class ExcessiveToolCalls(DetectionRule):
         self._counts: BoundedDict = BoundedDict(_MAX_STATE_ENTRIES)
 
     def evaluate(self, event: dict[str, Any]) -> DetectionResult:
-        session_id = event.get(AgentAttributes.SESSION_ID, "")
+        session_id = _first(event, SESSION_ID_KEYS)
         if not session_id:
             return self._no_match("No session_id")
 
         # Only count tool invocation events
-        tool_name = event.get(
-            MCPAttributes.TOOL_NAME,
-            event.get(SkillAttributes.NAME, ""),
-        )
+        tool_name = _first(event, TOOL_NAME_KEYS + (SkillAttributes.NAME,))
         if not tool_name:
             return self._no_match("Not a tool invocation event")
 
@@ -1244,7 +1285,7 @@ class ToolPermissionBypass(DetectionRule):
         ])
 
     def evaluate(self, event: dict[str, Any]) -> DetectionResult:
-        tool_name = event.get(MCPAttributes.TOOL_NAME, "")
+        tool_name = _first(event, TOOL_NAME_KEYS)
         if not tool_name:
             return self._no_match("Not a tool invocation event")
 
@@ -1320,8 +1361,12 @@ class DataExfiltrationViaTools(DetectionRule):
     """AITF-DET-011: Data Exfiltration via Tools.
 
     Detects tool usage patterns that suggest data exfiltration -- e.g.,
-    a sequence of read operations followed by a write/send to an external
-    endpoint, or tool outputs containing sensitive data patterns.
+    a sequence of read operations followed by a send to an external
+    destination, or tool inputs/outputs containing exfiltration patterns.
+
+    Local writes (``write_file`` and the like) are not sends: an agent that
+    reads code and writes a fix is doing its task. Pass
+    ``alert_on_local_write=True`` to treat them as sends anyway.
     """
 
     rule_id = "AITF-DET-011"
@@ -1344,35 +1389,49 @@ class DataExfiltrationViaTools(DetectionRule):
         "read_file", "search_files", "list_directory", "query",
         "get_resource", "read_database", "fetch_data",
     }
-    _WRITE_TOOLS = {
-        "write_file", "send_email", "post_message", "upload",
+    # Tools that move data out of the agent's environment.
+    _EGRESS_TOOLS = {
+        "send_email", "post_message", "upload",
         "http_request", "webhook", "send_notification",
+    }
+    # Tools that write inside the agent's environment.
+    _LOCAL_WRITE_TOOLS = {
+        "write_file", "edit_file", "create_file", "append_file",
     }
 
     def __init__(
         self,
         max_read_volume_bytes: int = 10_000_000,
+        read_tools: set[str] | None = None,
+        egress_tools: set[str] | None = None,
+        alert_on_local_write: bool = False,
     ) -> None:
         self._max_read_volume = max_read_volume_bytes
+        self._read_tools = set(read_tools) if read_tools is not None else set(self._READ_TOOLS)
+        self._send_tools = set(egress_tools) if egress_tools is not None else set(self._EGRESS_TOOLS)
+        if alert_on_local_write:
+            self._send_tools |= self._LOCAL_WRITE_TOOLS
         # {session_id: {"reads": [tool_name, ...], "total_bytes": int}}
         # Bounded to prevent memory exhaustion with many sessions
         self._session_reads: BoundedDict = BoundedDict(_MAX_STATE_ENTRIES)
 
     def evaluate(self, event: dict[str, Any]) -> DetectionResult:
-        tool_name = event.get(MCPAttributes.TOOL_NAME, "")
+        tool_name = _first(event, TOOL_NAME_KEYS)
         if not tool_name:
             return self._no_match("Not a tool invocation event")
 
-        session_id = event.get(AgentAttributes.SESSION_ID, event.get("session_id", ""))
-        tool_input = str(event.get(MCPAttributes.TOOL_INPUT, ""))
-        tool_output = str(event.get(MCPAttributes.TOOL_OUTPUT, ""))
+        session_id = _first(event, SESSION_ID_KEYS)
+        tool_input = str(_first(event, TOOL_INPUT_KEYS))
+        tool_output = str(_first(event, TOOL_OUTPUT_KEYS))
 
         # Track reads
-        if tool_name in self._READ_TOOLS and session_id:
+        if tool_name in self._read_tools and session_id:
             if session_id not in self._session_reads:
                 self._session_reads[session_id] = {"reads": [], "total_bytes": 0}
             sr = self._session_reads[session_id]
             sr["reads"].append(tool_name)
+            del sr["reads"][:-10]  # evidence keeps the last 10
+            sr["count"] = sr.get("count", 0) + 1
             sr["total_bytes"] += len(tool_output.encode("utf-8", errors="replace"))
 
         # Check for exfiltration patterns in tool input/output
@@ -1396,15 +1455,16 @@ class DataExfiltrationViaTools(DetectionRule):
                     ],
                 )
 
-        # Check for read-then-write pattern
-        if tool_name in self._WRITE_TOOLS and session_id:
+        # Check for read-then-send pattern
+        if tool_name in self._send_tools and session_id:
             sr = self._session_reads.get(session_id, {"reads": [], "total_bytes": 0})
             if sr["reads"]:
+                n_reads = sr.get("count", len(sr["reads"]))
                 return self._match(
-                    confidence=min(0.90, 0.5 + len(sr["reads"]) * 0.05),
+                    confidence=min(0.90, 0.5 + n_reads * 0.05),
                     details=(
-                        f"Tool '{tool_name}' (write/send) invoked after "
-                        f"{len(sr['reads'])} read operations in session "
+                        f"Tool '{tool_name}' (send) invoked after "
+                        f"{n_reads} read operations in session "
                         f"{session_id} ({sr['total_bytes']} bytes read)"
                     ),
                     evidence={
@@ -1484,7 +1544,7 @@ class PIIExfiltrationChain(DetectionRule):
         self._session_pii: BoundedDict = BoundedDict(_MAX_STATE_ENTRIES)
 
     def evaluate(self, event: dict[str, Any]) -> DetectionResult:
-        session_id = event.get(AgentAttributes.SESSION_ID, event.get("session_id", ""))
+        session_id = _first(event, SESSION_ID_KEYS)
         if not session_id:
             return self._no_match("No session_id")
 
@@ -1581,7 +1641,7 @@ class JailbreakEscalation(DetectionRule):
         self._attempts: BoundedDict = BoundedDict(_MAX_STATE_ENTRIES)
 
     def evaluate(self, event: dict[str, Any]) -> DetectionResult:
-        session_id = event.get(AgentAttributes.SESSION_ID, event.get("session_id", ""))
+        session_id = _first(event, SESSION_ID_KEYS)
         if not session_id:
             return self._no_match("No session_id")
 
@@ -2637,6 +2697,8 @@ class DetectionEngine:
         allowed_servers: dict[str, dict[str, Any]] | None = None,
         allowed_agents: dict[str, list[str]] | None = None,
         known_models: dict[str, dict[str, str]] | None = None,
+        rule_config: dict[str, dict[str, Any]] | None = None,
+        disabled_rules: list[str] | None = None,
     ) -> None:
         """Load all built-in detection rules with optional configuration.
 
@@ -2644,6 +2706,16 @@ class DetectionEngine:
             allowed_servers: MCP server allow-list for AITF-DET-009.
             allowed_agents: Agent delegation allow-list for AITF-DET-006.
             known_models: Model provenance baselines for AITF-DET-014.
+            rule_config: Constructor arguments per rule ID, e.g.
+                ``{"AITF-DET-005": {"max_consecutive_same_tool": 10}}``.
+                This is how a per-agent behaviour profile tunes rules.
+            disabled_rules: Rule IDs to load but not evaluate.
+
+        Raises:
+            ValueError: A rule ID in ``rule_config`` or ``disabled_rules``
+                is not a built-in rule.
+            TypeError: A ``rule_config`` entry names an argument the rule
+                does not take.
         """
         self._rules = [
             # Inference anomalies
@@ -2681,6 +2753,24 @@ class DetectionEngine:
             MemoryIntegrityViolation(),
             CrossSessionMemoryAccess(),
         ]
+
+        rule_config = rule_config or {}
+        disabled = set(disabled_rules or ())
+        known_ids = {rule.rule_id for rule in self._rules}
+        unknown = (set(rule_config) | disabled) - known_ids
+        if unknown:
+            raise ValueError(f"Unknown rule IDs: {sorted(unknown)}")
+        base_args = {
+            "AITF-DET-006": {"allowed_agents": allowed_agents},
+            "AITF-DET-009": {"allowed_servers": allowed_servers},
+            "AITF-DET-014": {"known_models": known_models},
+        }
+        for i, rule in enumerate(self._rules):
+            if rule.rule_id in rule_config:
+                args = {**base_args.get(rule.rule_id, {}), **rule_config[rule.rule_id]}
+                self._rules[i] = rule = type(rule)(**args)
+            if rule.rule_id in disabled:
+                rule.enabled = False
 
     def get_rule(self, rule_id: str) -> DetectionRule | None:
         """Get a rule by its ID."""
