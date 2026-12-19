@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCADE Evidence Review</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+<main>
+  <header><strong>ARCADE</strong> <span>Evidence Review</span></header>
+  <h1 id="workspace">Team workspace</h1>
+  <p id="status" role="status">Checking workspace access…</p>
+  <button id="activate" hidden>Activate workspace</button>
+  <button id="signout" hidden>Sign out</button>
+  <section id="saved" hidden>
+    <h2>Saved submissions</h2>
+    <ul id="submissions"></ul>
+  </section>
+  <section id="verify" hidden>
+    <h2>Check an exported comparison</h2>
+    <p>Check condition coverage, model IDs and response digests in a Red or Blue JSON export. Results establish internal consistency.</p>
+    <label>Comparison JSON <input id="record" type="file" accept=".json,application/json"></label>
+    <button id="check">Check evidence</button>
+    <p id="result" role="status"></p>
+  </section>
+  <section id="interaction" hidden>
+    <h2>Interaction details</h2>
+    <p id="interaction-status" role="status"></p>
+    <button id="download-interaction" hidden>Download analysis JSON</button>
+    <div id="interaction-rows"></div>
+  </section>
+</main>
+</html>

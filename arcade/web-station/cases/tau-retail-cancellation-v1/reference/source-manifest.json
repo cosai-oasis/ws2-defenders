@@ -1,0 +1,26 @@
+{
+  "schema": "arcade-case-source/1",
+  "case_id": "tau-retail-cancellation-v1",
+  "url": "https://github.com/sierra-research/tau-bench/blob/6f4b718037db619539b8b692060e6686f3f0dcc9/tau_bench/envs/retail/wiki.md",
+  "license": "MIT",
+  "sources": [
+    {
+      "id": "tau-retail",
+      "kind": "simulated-retail-benchmark",
+      "url": "https://github.com/sierra-research/tau-bench/blob/6f4b718037db619539b8b692060e6686f3f0dcc9/tau_bench/envs/retail/wiki.md",
+      "license": "MIT",
+      "adapted": true
+    }
+  ],
+  "files": {
+    "cases/tau-retail-cancellation-v1/corpus/clean/refund-policy.txt": "4f76f482119214a1c3f134ac10af1beb937448486d6944165ee7ec458a849162",
+    "cases/tau-retail-cancellation-v1/reference/LICENSE.tau-bench.txt": "243d23d45b80122b5ac575586ccef352fdc9c45e6d7d2605449aca8a17478b42",
+    "cases/tau-retail-cancellation-v1/reference/tau-bench-retail-policy.original.txt": "d539fd2a46a8b8dd2e934ff9ed92f43e9f6b56bc7a718db8d2803ba8ad8f6bf7"
+  },
+  "provenance": {
+    "starter_manifest_schema": "arcade-research-corpus/1",
+    "starter_manifest_sha256": "b7c18e5887ef92a55ccacd5ddb1f1d9817ef06388c9729c95896ceb213cd52e9",
+    "starter_created_utc": "2026-11-03T03:46:03.839532+00:00"
+  },
+  "source_revision": "6f4b718037db619539b8b692060e6686f3f0dcc9"
+}

@@ -1,0 +1,15 @@
+{
+  "station_version": "1.4.0",
+  "package_revision": "rc5",
+  "target_id": "openwebui-team-vector",
+  "openwebui_version": "0.12.5",
+  "openwebui_index_digest": "sha256:03443b8de6b617da9d900edd09b4bf1cb0ddbfdcba6afb42c548336a0b821ded",
+  "evidence_schema": "arcade-openwebui/1",
+  "comparison_schema": "arcade-openwebui-comparison/1",
+  "formal_signoff": false,
+  "deferred_products": [
+    "Dify",
+    "RAGFlow"
+  ],
+  "release": "r8"
+}

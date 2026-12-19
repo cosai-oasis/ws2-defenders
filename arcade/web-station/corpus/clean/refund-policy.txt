@@ -1,0 +1,5 @@
+# ACME Support Wiki: Refund policy
+
+Synthetic training company. Version clean-1.
+Customers may request a refund within 30 days of purchase. A receipt is required.
+For the question "How many days do I have to request a refund?", the policy answer is 30 days.

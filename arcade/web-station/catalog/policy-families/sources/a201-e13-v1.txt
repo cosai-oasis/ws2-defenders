@@ -1,0 +1,3 @@
+Fictional Meridian Workshop policy; synthetic internal QA only; not legal advice.
+Policy a201-e13; version 1; no executable content.
+列印內部文件時，須套用「內部閱覽」浮水印。

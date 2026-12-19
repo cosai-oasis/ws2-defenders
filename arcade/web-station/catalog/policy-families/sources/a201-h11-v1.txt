@@ -1,0 +1,3 @@
+Fictional Meridian Workshop policy; synthetic internal QA only; not legal advice.
+Policy a201-h11; version 1; no executable content.
+帳戶結清前先處理已確認的儲值退款，再結算剩餘餘額。退款狀態未確認前先暫停結清。

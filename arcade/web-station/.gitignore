@@ -1,0 +1,23 @@
+# Private runtime material must remain outside the source checkout.
+__pycache__/
+*.py[cod]
+*.sqlite3*
+*.sqlite*
+*.db*
+*.pem
+*.key
+state/
+runs/
+logs/
+.env
+
+# Keep private replay gates, raw submissions and local exports off GitHub.
+acceptance/read-access/gate-*.json
+!acceptance/read-access/gate-fixture.json
+**/receipts/
+**/exports/
+*.jsonl
+*.sqlite-wal
+*.sqlite-shm
+*.har
+*.zip

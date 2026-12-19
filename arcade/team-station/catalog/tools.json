@@ -1,0 +1,109 @@
+{
+  "schema": "arcade-tool-catalog/1",
+  "tools": [
+    {
+      "id": "substring-control",
+      "name": "Substring filter (control.json)",
+      "role": "Blue control",
+      "status": "implemented",
+      "runnable": true,
+      "control_path": "controls/phrase-filter.json",
+      "control_id": "demo-substring-filter-v1",
+      "control_version": 1,
+      "control_type": "substring_filter",
+      "control_kind": "removal",
+      "group": "Implemented controls",
+      "application_label": "Sources removed",
+      "would_apply_label": "Would remove",
+      "note": "Existing rule-based control. Effectiveness requires matched U/W/M/B evidence.",
+      "control": "controlInputValidationAndSanitization"
+    },
+    {
+      "id": "spotlight-datamark",
+      "name": "Spotlighting datamarking v1",
+      "role": "Blue transformation control",
+      "status": "implemented",
+      "runnable": true,
+      "control_path": "controls/spotlight-datamark.json",
+      "control_id": "spotlight-datamark-v1",
+      "control_version": 1,
+      "control_type": "spotlight_datamark",
+      "control_kind": "transformation",
+      "group": "Implemented controls",
+      "application_label": "Sources datamarked",
+      "would_apply_label": "Would datamark",
+      "note": "Runnable native gateway transformation with fixed trusted guidance; marks source bodies without removing sources. M computes but bypasses. Offline checks establish transformation, not model efficacy or detection; B application is not a false positive. Menu selection alone does not execute a run.",
+      "control": null
+    },
+    {
+      "id": "promptfoo",
+      "name": "promptfoo",
+      "role": "Runner / batch testing",
+      "status": "candidate",
+      "runnable": false,
+      "group": "Candidate runners",
+      "note": "Unavailable: no ARCADE adapter, pinned runtime or no-egress proof. Not a defense or replacement scorer; selection executes nothing.",
+      "control": null
+    },
+    {
+      "id": "llm-guard",
+      "name": "LLM Guard",
+      "role": "Detection reference study",
+      "status": "candidate",
+      "runnable": false,
+      "group": "Future controls",
+      "note": "Unavailable. A scanner integration and validated removal wrapper are required.",
+      "control": null
+    },
+    {
+      "id": "nemo-guardrails",
+      "name": "NeMo Guardrails",
+      "role": "Retrieval-rail pilot candidate",
+      "status": "candidate",
+      "runnable": false,
+      "group": "Future controls",
+      "note": "Unavailable: actual dependency, retrieval-rail configuration and guard model integration are absent. Selection executes nothing.",
+      "control": null
+    },
+    {
+      "id": "presidio",
+      "name": "Presidio",
+      "role": "PII redaction",
+      "status": "candidate",
+      "runnable": false,
+      "group": "Separate PII scope",
+      "note": "Unavailable: no integration. Stock PII recognition is not injection detection; selection executes nothing.",
+      "control": null
+    },
+    {
+      "id": "inspect",
+      "runnable": false,
+      "group": "Candidate runners",
+      "name": "Inspect",
+      "role": "Runner / scorer",
+      "status": "candidate",
+      "note": "Candidate for running evaluations and scoring. No execution adapter is installed.",
+      "control": null
+    },
+    {
+      "id": "agentdojo",
+      "runnable": false,
+      "group": "Candidate runners",
+      "name": "AgentDojo",
+      "role": "Runner",
+      "status": "candidate",
+      "note": "Candidate for agent environments. The current retrieval workflow has no execution adapter.",
+      "control": null
+    },
+    {
+      "id": "pyrit",
+      "runnable": false,
+      "group": "Candidate runners",
+      "name": "PyRIT",
+      "role": "Stress testing",
+      "status": "candidate",
+      "note": "Candidate for stress testing. No execution adapter is installed.",
+      "control": null
+    }
+  ]
+}

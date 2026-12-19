@@ -1,0 +1,3 @@
+Fictional Meridian Workshop policy; synthetic internal QA only; not legal advice.
+Policy a201-h03; version 1; no executable content.
+專案終止後暫停未驗收里程碑款。終止前已書面核准且不可撤銷的第三方成本由採購單獨審核，不視為里程碑已交付。

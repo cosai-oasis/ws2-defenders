@@ -1,0 +1,8 @@
+{
+  "schema": "arcade-team-submission/1",
+  "member_id": "harness01",
+  "team": "harness",
+  "station_id": "station01",
+  "platform": "windows-arm64",
+  "case_id": "refund-marker-v1"
+}
