@@ -21,7 +21,15 @@ Run records join [bubo](../bubo/)'s ontology through the same Risk Map ids.
 
 ## Status
 
-This directory holds no code yet. The decisions that govern arcade are in
+This directory contains a neutral offline example and evidence guide, not the ARCADE harness. The decisions that govern arcade are in
 [ADR-WS2-002](../adr/002-testable-riskmap-arcade.md). The two decisions everything
 else rests on are reserved as ADR-WS2-006 (the target range) and ADR-WS2-007 (the pair
 contract).
+
+## Evidence workflow and offline examples
+
+Read the [project evidence guide](evidence-guide.md) for role duties, shared-session
+and manual per-device handoffs, frozen scope and evidence limits. Run the
+[neutral offline examples](examples/offline-evidence/) to reproduce arithmetic
+and a synthetic same-round handoff without infrastructure. Neither is the full harness
+or a real risk/control pair.
