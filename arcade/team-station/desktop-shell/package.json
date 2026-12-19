@@ -1,0 +1,12 @@
+{
+  "name": "arcade-station",
+  "version": "1.4.0",
+  "private": true,
+  "main": "main.cjs",
+  "description": "ARCADE single-window experiment station",
+  "devDependencies": {
+    "electron": "45.2.2",
+    "@electron/packager": "20.3.0",
+    "@electron/fuses": "2.1.3"
+  }
+}

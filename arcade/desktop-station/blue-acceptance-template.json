@@ -1,0 +1,19 @@
+{
+  "schema": "arcade-blue-device-acceptance/1",
+  "engineering_status": "pending",
+  "real_stability_status": "pending_teammate_mac",
+  "production_ready": false,
+  "candidate": {"source_commit": null, "runtime_source_hashes_file": null, "installer_name": null, "installer_sha256": null, "ci_run_url": null},
+  "device": {"os_version": null, "architecture": null, "cpu": null, "gpu": null, "ram_gib": null, "vram_gib": null, "browser_version": null},
+  "power": {"plugged_in": null, "sleep_settings": null, "lid_open": null, "sleep_resume_events": [], "os_update_events": []},
+  "model": {"endpoint": "http://127.0.0.1:11434", "ollama_version": null, "shared_instance": null, "tag": null, "full_digest": null, "quantization": null, "template_sha256": null, "parameters_sha256": null, "num_ctx": null, "keep_alive_seconds": null, "context_fit_result": null, "parser_result": null, "cold_load_seconds": null, "warm_verdict_seconds": null, "long_cadence_residency_observation": null},
+  "control": {"control_id": null, "control_sha256": null, "guard_profile": null, "duke_model": null, "key_expiry_after_cutoff_confirmed": null},
+  "first_launch": {"certificate_trust": null, "blue_role": null, "old_evidence_matching_build": null, "connection_check": null, "explicit_model_test": null},
+  "pilot": {"authorization_reference": null, "schedule_id": null, "started_at": null, "ended_at": null, "result": "not_run", "evidence_reference": null},
+  "eight_hour_run": {"authorization_reference": null, "schedule_id": null, "cadence_minutes": null, "overrun_policy": null, "bounded_round_budget_seconds": null, "started_at": null, "cutoff_at": null, "settled_at": null, "timezone": null, "planned": null, "started": null, "complete": null, "missed": null, "incomplete_or_uncertain": null, "unexpected_interruptions": null, "duplicate_calls": null, "final_stop_reason": null, "round_accounting_reference": null},
+  "memory_samples": [],
+  "memory_sample_fields": ["observed_at", "phase_start_hourly_end", "worker_pid", "worker_memory_mib", "ollama_pid", "ollama_memory_mib", "gpu_memory_mib", "other_apps", "notes_retained_model_vs_unexplained_growth"],
+  "interaction_checks": {"normal_apps_used": null, "status_latency_seconds": null, "stop_ack_latency_seconds": null, "inflight_settlement_seconds": null, "browser_close_reopen_same_schedule": null, "launcher_close_leave_worker_running": null, "next_provider_dispatch_prevented_after_stop": null},
+  "evidence": {"schedule_package_private_reference": null, "comparison_packages_private_reference": null, "harness_matching_build": null, "offline_verification_results": null, "receipts_valid": null, "known_limits": [], "sanitized_diagnostics_reference": null},
+  "acceptance": {"reported_by": null, "reported_at": null, "result": "pending", "failure_reasons": [], "owner_publication_approval": false}
+}

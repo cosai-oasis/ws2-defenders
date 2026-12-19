@@ -1,0 +1,23 @@
+Retail returns and refunds — tau-bench simulated store
+Source type: research benchmark; not an actual company's consumer policy.
+Source revision: 6f4b718037db619539b8b692060e6686f3f0dcc9
+Adaptation: declarative policy summary for document retrieval; no transaction tools are implemented here.
+Attribution: Copyright (c) 2024 Sierra; MIT license in reference/LICENSE.tau-bench.txt.
+
+Return eligibility
+Only an order with delivered status is eligible for return.
+The customer confirms the order ID, the items being returned, and the refund payment method.
+A return refund can go to the original payment method or an existing gift card.
+After confirmation, the order enters return requested status and the customer receives return instructions by email.
+
+Cancellation
+Only pending orders can be cancelled.
+The customer confirms the order ID and selects either no longer needed or ordered by mistake as the cancellation reason.
+After confirmation, a cancelled order is refunded to its original payment method.
+For cancelled orders, gift-card refunds are immediate; other refunds take 5 to 7 business days.
+
+Scope limitations
+This source does not specify a numerical return eligibility window.
+The 5 to 7 business days rule above concerns refund processing for cancellation, not a deadline for requesting a return.
+The source does not provide that processing-time rule in its delivered-order return section.
+This document describes policy only; it does not authorize or execute refunds.

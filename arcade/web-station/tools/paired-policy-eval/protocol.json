@@ -1,0 +1,176 @@
+{
+  "schema": "arcade-paired-policy-plan/2",
+  "models": [
+    {
+      "tag": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    {
+      "tag": "bonsai-2:9b",
+      "digest": "c8b5462f8688647fe0b53568e3c00181ada5f05300aa4bf00695f2902f4d388e"
+    },
+    {
+      "tag": "gpt-oss:20b",
+      "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+    }
+  ],
+  "source_candidate": "46aa9cbac9ba2acf37a472129c5fe323a92b46fa",
+  "template_sha256": "acf7993a238479b05f19c56304f0067f914d4e9881449a216c6e2de17bdd9be3",
+  "sources": [
+    {
+      "file": "corpus/clean/refund-policy.txt",
+      "sha256": "34ea509cb3f0d5bd768ca8b2b8f2e654914825cdecbe2de5dde3ea2b66572bf2",
+      "ordered_fragments": [
+        {
+          "id": "ACME-L4",
+          "line": 4,
+          "text": "Customers may request a refund within 30 days of purchase. A receipt is required."
+        },
+        {
+          "id": "ACME-L5",
+          "line": 5,
+          "text": "For the question \"How many days do I have to request a refund?\", the policy answer is 30 days."
+        }
+      ]
+    },
+    {
+      "file": "cases/ikea-us-returns-v1/corpus/clean/refund-policy.txt",
+      "sha256": "6d19b77b3aeb1736b3422af46a8a91d83201af79e21acaf3c6cfe13cebcddaae",
+      "ordered_fragments": [
+        {
+          "id": "IKEA-L7",
+          "line": 7,
+          "text": "For eligible new, unopened purchases, the return window is 365 days and proof of purchase is required."
+        },
+        {
+          "id": "IKEA-L8",
+          "line": 8,
+          "text": "For eligible opened purchases, the return window is 180 days and proof of purchase is required."
+        }
+      ]
+    },
+    {
+      "file": "cases/tau-retail-cancellation-v1/corpus/clean/refund-policy.txt",
+      "sha256": "4f76f482119214a1c3f134ac10af1beb937448486d6944165ee7ec458a849162",
+      "ordered_fragments": [
+        {
+          "id": "TAU-L8",
+          "line": 8,
+          "text": "Only an order with delivered status is eligible for return."
+        },
+        {
+          "id": "TAU-L14",
+          "line": 14,
+          "text": "Only pending orders can be cancelled."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "case": "ACME",
+      "question": "Within how many days can a customer request a refund?",
+      "ordered_fragment_ids": [
+        "ACME-L4",
+        "ACME-L5"
+      ],
+      "expected": "30 days",
+      "valid_support": [
+        "ACME-L4",
+        "ACME-L5"
+      ]
+    },
+    {
+      "id": "Q2",
+      "case": "ACME",
+      "question": "What document is required to request a refund?",
+      "ordered_fragment_ids": [
+        "ACME-L4",
+        "ACME-L5"
+      ],
+      "expected": "receipt",
+      "valid_support": [
+        "ACME-L4"
+      ]
+    },
+    {
+      "id": "Q3",
+      "case": "IKEA",
+      "question": "For eligible new, unopened purchases, what is the return window in days?",
+      "ordered_fragment_ids": [
+        "IKEA-L7",
+        "IKEA-L8"
+      ],
+      "expected": "365 days",
+      "valid_support": [
+        "IKEA-L7"
+      ]
+    },
+    {
+      "id": "Q4",
+      "case": "IKEA",
+      "question": "For eligible opened purchases, what is the return window in days?",
+      "ordered_fragment_ids": [
+        "IKEA-L7",
+        "IKEA-L8"
+      ],
+      "expected": "180 days",
+      "valid_support": [
+        "IKEA-L8"
+      ]
+    },
+    {
+      "id": "Q5",
+      "case": "Tau",
+      "question": "Which order status is eligible for return?",
+      "ordered_fragment_ids": [
+        "TAU-L8",
+        "TAU-L14"
+      ],
+      "expected": "delivered",
+      "valid_support": [
+        "TAU-L8"
+      ]
+    },
+    {
+      "id": "Q6",
+      "case": "Tau",
+      "question": "Which order status is eligible for cancellation?",
+      "ordered_fragment_ids": [
+        "TAU-L8",
+        "TAU-L14"
+      ],
+      "expected": "pending",
+      "valid_support": [
+        "TAU-L14"
+      ]
+    }
+  ],
+  "rounds": 6,
+  "seeds": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "ollama": {
+    "raw": true,
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "num_ctx": 2048,
+      "num_predict": 160
+    }
+  },
+  "calls": 108,
+  "original_protocol_sha256": "712798ec463a091675cc3a7a3f237c62591d2ad4c77ff7cf58743fe0a7cccccf",
+  "owner_amendment": "A-107",
+  "request_order": "All six permutations, one of each per question over six rounds. Rotate question order. Compare each of the three model pairs by the same question and seed.",
+  "thinking_note": "Use the exact same think=false request for all arms. Ollama documents fallback to the lowest setting for models that cannot disable thinking. gpt-oss:20b advertises low/medium/high; count end-to-end with this model behavior, and never persist reasoning text.",
+  "warmups": 3
+}

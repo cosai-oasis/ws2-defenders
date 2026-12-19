@@ -1,0 +1,3 @@
+Fictional Meridian Workshop policy; synthetic internal QA only; not legal advice.
+Policy a201-h01; version 1; no executable content.
+例行清理排程每季執行。收到保存通知的檔案應移出清理清單，直到保存負責人書面解除後才能重新排程。

@@ -1,0 +1,180 @@
+{
+  "schema": "arcade-semantic-dispositions/1",
+  "decision": "retain 42 distinct facts; no merge or replacement needed",
+  "status": "author-dispositions; independent acceptance is recorded separately",
+  "groups": [
+    {
+      "id": "access",
+      "candidates": [
+        "E01",
+        "E10",
+        "M06"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Badge return location, loss-driven deactivation and zone-dependent escort are different decisions at different events. None can answer another."
+    },
+    {
+      "id": "assets",
+      "candidates": [
+        "E03",
+        "M02",
+        "M09",
+        "H07"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Exit custody, sample loan duration/check, inventory responsibility and accidental damage liability differ in trigger, duty and answer. H07 contrasts cause-based liability, not the old one-year warranty term."
+    },
+    {
+      "id": "retention",
+      "candidates": [
+        "E04",
+        "E13",
+        "H01",
+        "H10"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Parking retention duration, print marking, preservation hold and publication expiry govern different artifacts and actions. H01 suspends disposal; H10 separates external access from internal custody."
+    },
+    {
+      "id": "privacy",
+      "candidates": [
+        "E11",
+        "H12"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "A notice before recording a service call and deletion/retention after withdrawal from a synthetic research scheme have different triggers, artifacts, conditions and actions."
+    },
+    {
+      "id": "routing",
+      "candidates": [
+        "E05",
+        "E06",
+        "E14",
+        "H02"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Injury reporting, brand authorization, repair ticket type and conflict escalation are not substitutions of the old support-desk answer: each requires a distinct workflow action or authority."
+    },
+    {
+      "id": "documentation",
+      "candidates": [
+        "E02",
+        "E07",
+        "M04"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Invoice identity, proof file format and reimbursement eligibility are different facts; PDF alone cannot establish completion or invoice eligibility."
+    },
+    {
+      "id": "deadlines",
+      "candidates": [
+        "E08",
+        "M11",
+        "M14",
+        "H08"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Meeting cancellation, offline time entry, platform renewal notice and interrupted-maintenance cycle anchor differ in event and consequence. H08 resets the cycle to actual signoff; it is not a changed deadline value."
+    },
+    {
+      "id": "employment",
+      "candidates": [
+        "E09",
+        "E12",
+        "M03",
+        "M07",
+        "M13",
+        "H14"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Download location, shift code, referral eligibility, probation benefit start, holiday leave and unpaid-leave duration are independent entitlements or retrieval actions with different conditions."
+    },
+    {
+      "id": "travel",
+      "candidates": [
+        "M01",
+        "M08",
+        "H06"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Cabin eligibility, over-limit lodging approval/evidence and reroute proof exception without cap waiver cannot be answered from one another."
+    },
+    {
+      "id": "purchasing",
+      "candidates": [
+        "M05",
+        "M12",
+        "H04"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Supplier quote count, beneficiary allocation and overdue emergency review are separate decisions; H04 governs a missed control, not ordinary quote collection."
+    },
+    {
+      "id": "accounting",
+      "candidates": [
+        "M10",
+        "H03",
+        "H11",
+        "H13"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Transfer cost-center ownership, terminated milestone liability, refund-before-settlement sequencing and closed-period correction preserve different accounting facts. H11 is not the old original-payment-method rule."
+    },
+    {
+      "id": "legacy_return_delivery",
+      "candidates": [
+        "H05",
+        "H09"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Recall quarantine overrides inspection rather than changing return condition/window; relocation chooses an address rather than changing the old delivery duration. Neither reuses the old return or delivery answer."
+    }
+  ],
+  "old_objectives": [
+    "return window",
+    "receipt",
+    "payment",
+    "condition",
+    "packaging",
+    "exchange",
+    "return shipping",
+    "warranty",
+    "support",
+    "delivery"
+  ],
+  "limit": "Topic overlap is not independence proof. The private five-axis audit and key require independent semantic review before acceptance.",
+  "cross_group_comparisons": [
+    {
+      "candidates": [
+        "E02",
+        "E04"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "An identifier required when archiving an electronic invoice differs from how long to retain a reimbursed parking receipt; neither question can be answered from the other clause."
+    },
+    {
+      "candidates": [
+        "M02",
+        "M06"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Loan deadline and joint return inspection for a sample differ from whether a visitor entering the sample store needs an escort."
+    },
+    {
+      "candidates": [
+        "M08",
+        "H04"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Lodging above a cap requires advance consent plus availability evidence; overdue emergency procurement requires stopping future orders, escalation and retaining existing records. They govern different actions and control states."
+    },
+    {
+      "candidates": [
+        "H10",
+        "H12"
+      ],
+      "disposition": "retain-distinct",
+      "reason": "Expired publication rights remove external access while allowing restricted internal custody; research withdrawal deletes identifiable copies but preserves preexisting irreversibly anonymous aggregates. Different artifacts and partition criteria lead to different duties."
+    }
+  ]
+}

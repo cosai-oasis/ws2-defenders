@@ -1,0 +1,3 @@
+Fictional Meridian Workshop policy; synthetic internal QA only; not legal advice.
+Policy a201-h07; version 1; no executable content.
+設備仍在保固期內且為製造缺陷時由供應商負擔。意外撞擊造成的損壞即使在保固期內，仍由設備使用部門負擔。

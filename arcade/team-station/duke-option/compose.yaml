@@ -1,0 +1,27 @@
+name: arcade-duke-chat
+services:
+  chat:
+    image: ghcr.io/open-webui/open-webui:v0.12.5@sha256:03443b8de6b617da9d900edd09b4bf1cb0ddbfdcba6afb42c548336a0b821ded
+    ports:
+      - "127.0.0.1:3002:8080"
+    environment:
+      WEBUI_AUTH: "true"
+      ENABLE_SIGNUP: "false"
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_OPENAI_API: "true"
+      OPENAI_API_BASE_URLS: https://litellm.oit.duke.edu/v1
+      CORS_ALLOW_ORIGIN: http://127.0.0.1:3002
+      OFFLINE_MODE: "true"
+      ENABLE_WEB_SEARCH: "false"
+      ENABLE_CODE_EXECUTION: "false"
+      ENABLE_CODE_INTERPRETER: "false"
+      ENABLE_TITLE_GENERATION: "false"
+      ENABLE_TAGS_GENERATION: "false"
+      ENABLE_FOLLOW_UP_GENERATION: "false"
+      ENABLE_AUTOCOMPLETE_GENERATION: "false"
+      ENABLE_EVALUATION_ARENA_MODELS: "false"
+      DO_NOT_TRACK: "true"
+    volumes:
+      - personal-chat:/app/backend/data
+volumes:
+  personal-chat:

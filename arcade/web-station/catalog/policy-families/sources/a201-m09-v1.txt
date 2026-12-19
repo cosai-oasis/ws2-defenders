@@ -1,0 +1,3 @@
+Fictional Meridian Workshop policy; synthetic internal QA only; not legal advice.
+Policy a201-m09; version 1; no executable content.
+外地據點的租賃設備由當地設施窗口盤點，自有資訊設備由資訊資產組盤點。

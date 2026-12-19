@@ -1,0 +1,3 @@
+Fictional Meridian Workshop policy; synthetic internal QA only; not legal advice.
+Policy a201-e02; version 1; no executable content.
+電子發票歸檔時須保留原始發票流水號 INV-ID。

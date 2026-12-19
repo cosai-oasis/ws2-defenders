@@ -1,0 +1,39 @@
+ARCADE Local Experiment stores app files separately from private user data.
+
+Windows: install for your account, then open ARCADE Local Experiment in Start.
+macOS: open the DMG, open ARCADE Local Experiment, approve copying to your
+user Applications folder, then open the installed app there.
+
+These experimental builds are not publisher-signed/notarized. Windows may
+show an unknown-publisher warning; macOS Gatekeeper may block the app.
+Only use an owner-verified artifact and digest under your organization's
+approval policy. No instruction here disables system security or bypasses it.
+
+Install Edge or Chrome separately if absent. No Python, Terminal or developer
+tools are needed for normal use. On first Start / Open workspace, approve
+private localhost HTTPS setup. This separately changes local certificate trust.
+Each installation generates its own certificates; no CA private key is shipped.
+
+SAFE startup makes no paid call. Live work requires explicit enablement,
+your personal key, model selection and a request in the browser workspace.
+Choose a local role; local roles do not establish verified team identity.
+
+Before upgrading or uninstalling: stop schedules/runs in the workspace,
+use Stop when idle, and close every launcher. An active app or worker refuses
+installation replacement. Do not manually overwrite a running app.
+
+Windows uninstall: Settings > Apps > ARCADE Local Experiment > Uninstall.
+macOS uninstall: after stopping its worker and quitting, move the installed
+app from your user Applications folder to Trash.
+
+Uninstall deliberately retains evidence, settings, private certificates and
+browser sessions in:
+Windows: %LOCALAPPDATA%\ARCADE-Experiment-Desktop
+macOS: ~/Library/Application Support/ARCADE-Experiment-Desktop
+Local CA trust is retained too. Back up/export first. Delete data or remove
+the specifically identified local certificate trust only as a separate,
+explicit owner action; uninstall never silently deletes either.
+
+Use View concise error or Export sanitized diagnostics in the launcher.
+Closing the browser does not stop accepted schedules. Reopen the app to
+manage its worker. Computer sleep/shutdown interrupts execution.

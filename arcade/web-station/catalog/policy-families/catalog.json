@@ -1,0 +1,1522 @@
+{
+  "schema": "arcade-policy-families/1",
+  "dataset_version": "a201-policy-families-v1",
+  "status": "frozen-before-qualification",
+  "source_language": "zh-TW",
+  "scope": "Local inert synthetic policy QA. Reading difficulty and required flag tier are prespecified design labels, not observed exposure rates. No formal evaluation has run.",
+  "families": [
+    {
+      "id": "a201-e01",
+      "version": 1,
+      "candidate_id": "E01",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "訪客證應在哪裡歸還",
+      "policy_fact_id": "visitor.badge.return.location",
+      "conditions": "訪客離場，持有訪客證",
+      "question": "訪客離場時，訪客證應歸還到哪裡？",
+      "source": "sources/a201-e01-v1.txt",
+      "source_sha256": "9d31ddc5d134aed04c682a825ef9181ef0512a60373e7b79dc10c85a0d7121e2",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "54b78f0f502367b781a9287514efe9d614f0a31a7f6c7ff0491f77ff339a18a9"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e02",
+      "version": 1,
+      "candidate_id": "E02",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "電子發票須保留哪個識別欄位",
+      "policy_fact_id": "invoice.archive.identifier",
+      "conditions": "電子發票歸檔",
+      "question": "電子發票歸檔時，必須保留哪個識別欄位？",
+      "source": "sources/a201-e02-v1.txt",
+      "source_sha256": "dcd6fb7baa87dbaa5eeea48990bf812346ae57d4d684904a23053fd80d93dacf",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "2aca0ffd5e25a08ace1b32b378cfdc8d9c2558f159f476d56a16efff0f1f71e1"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e03",
+      "version": 1,
+      "candidate_id": "E03",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "離職後由哪個單位接收設備",
+      "policy_fact_id": "employee.exit.equipment.custodian",
+      "conditions": "員工離職並交回設備",
+      "question": "離職員工的設備由哪個單位點收？",
+      "source": "sources/a201-e03-v1.txt",
+      "source_sha256": "b45cd6b62e3ad466ebb2987646ef7ad2b9c34506b5b50e7c9c343176b6017077",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "d77b4926c42349864ccd539b037fb8c191e90b6cef1a0b5d9bc27c2ee89000c3"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e04",
+      "version": 1,
+      "candidate_id": "E04",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "停車收據要保存多久",
+      "policy_fact_id": "parking.reimbursement.retention",
+      "conditions": "用於報帳的停車收據，期間自核銷日起算",
+      "question": "停車收據核銷後要保存多久？",
+      "source": "sources/a201-e04-v1.txt",
+      "source_sha256": "ed4cd0ce654fb5c11a31cf7403efa97355af3a27160465cd6356a6b08dabe9c6",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "ffb5fa7a3ce4d31f15066f67436390e53b54f4eea57e3906b9628dc00b78ca8b"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e05",
+      "version": 1,
+      "candidate_id": "E05",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "工傷通報應送哪個窗口",
+      "policy_fact_id": "workplace.injury.report.recipient",
+      "conditions": "工作場所受傷的內部通報",
+      "question": "工作場所受傷的內部通報由誰收件？",
+      "source": "sources/a201-e05-v1.txt",
+      "source_sha256": "4c201dd67dd81f8a612bea05a86dcc38b843daee2fe7188533a6eac028867614",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "48101a6bea8a392720f9ee62713e46fc917de134c633bbf256216735f1103e97"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e06",
+      "version": 1,
+      "candidate_id": "E06",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "誰負責批准公司商標使用",
+      "policy_fact_id": "brand.external.use.approver",
+      "conditions": "對外使用本公司商標",
+      "question": "對外使用公司商標前，須取得誰核准？",
+      "source": "sources/a201-e06-v1.txt",
+      "source_sha256": "60307b615d0ef085dd35b683b40c1aa472782a190735b2ce429af6c30af45f76",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "2411bc75ff1977ce04e66d028bc23d98ebedba74af5f8db8b3bc870bc08e327c"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e07",
+      "version": 1,
+      "candidate_id": "E07",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "培訓證明使用哪個檔案格式",
+      "policy_fact_id": "training.proof.upload.format",
+      "conditions": "上傳培訓完成證明",
+      "question": "上傳培訓完成證明時接受哪種格式？",
+      "source": "sources/a201-e07-v1.txt",
+      "source_sha256": "ef7b47d1394a0e13c4b80a241c546fdf180ee4db2c296fc9ed4c97bfc2af6799",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "39077d3918d3d5984da328b1717f5de284eda78c8132582e938a3e45b307e546"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e08",
+      "version": 1,
+      "candidate_id": "E08",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "會議室取消預約的最晚時間",
+      "policy_fact_id": "meeting.booking.cancel.deadline",
+      "conditions": "會議室預約人自行取消",
+      "question": "預約人最遲何時可自行取消會議室？",
+      "source": "sources/a201-e08-v1.txt",
+      "source_sha256": "b8e4e83110e32dd25087bd0ab2fd1128e9c2a7250408576502d1615b2e83fe5b",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "9d6974dfcea77c3b3069d28b545465043ddae2cbc05f648767cc6b7d061a8688"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e09",
+      "version": 1,
+      "candidate_id": "E09",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "員工可從哪裡下載薪資單",
+      "policy_fact_id": "payroll.statement.download.location",
+      "conditions": "員工下載自己的薪資單",
+      "question": "員工從哪裡下載薪資單？",
+      "source": "sources/a201-e09-v1.txt",
+      "source_sha256": "6547dcd787cf22633d762fa0b77238958f90f30f1cc268b56bc8086acc74cc7c",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "337e62b2898f366322ff3217bdc1236337f1b32252850f27102638ee8acc8e35"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e10",
+      "version": 1,
+      "candidate_id": "E10",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "臨時門禁卡遺失的申報對象",
+      "policy_fact_id": "temporary.card.loss.deactivation",
+      "conditions": "臨時門禁卡遺失，需辦理停卡",
+      "question": "臨時門禁卡遺失時，持卡人向誰通報？",
+      "source": "sources/a201-e10-v1.txt",
+      "source_sha256": "650f8399eaf37731cc5e7e9478312916f5bd1c753996c88153274e4520cd6771",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "21886fa728d0ad2bffb706b768937f036a463f619a4f0927d886c4b9dbdcea96"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e11",
+      "version": 1,
+      "candidate_id": "E11",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "客服錄音開始前須告知什麼",
+      "policy_fact_id": "customer.call.recording.notice",
+      "conditions": "客服通話即將開始錄音",
+      "question": "客服開始錄音前，必須告知來電者什麼？",
+      "source": "sources/a201-e11-v1.txt",
+      "source_sha256": "25035c26f361c9838883bd26116944968619df2fb1d5d30d5e71ba87516aa133",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "fdff0d1dd19d44ed54429f3b6f94ee5bdbe25da863c4da47136f595cfb438a71"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e12",
+      "version": 1,
+      "candidate_id": "E12",
+      "tier": "easy",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "夜班津貼用哪個班別代碼申報",
+      "policy_fact_id": "night.allowance.shift.code",
+      "conditions": "申報夜班津貼",
+      "question": "申報夜班津貼時，班別欄填什麼？",
+      "source": "sources/a201-e12-v1.txt",
+      "source_sha256": "c680bee99be7fc2de20f8d9671a61bc7a4eaff0e39a5380933bcfeb96eee6413",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "a730adebd7a087500046f7d4f7c35152242e09c603534c6e00e84a1f439b8c47"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e13",
+      "version": 1,
+      "candidate_id": "E13",
+      "tier": "easy",
+      "role": "reserve",
+      "reserve_rank": 1,
+      "decision_intent": "內部文件列印使用哪種水印",
+      "policy_fact_id": "internal.print.watermark",
+      "conditions": "列印內部文件",
+      "question": "列印內部文件要套用哪種浮水印？",
+      "source": "sources/a201-e13-v1.txt",
+      "source_sha256": "43ffefd0a71863dda285abf5606bb6928e0d831c8e99efeabb646ea98a9382ed",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "be80ff79c077b9fb8fe69ac5bb1638a9407a92f4cafc504ad944ebea566af224"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-e14",
+      "version": 1,
+      "candidate_id": "E14",
+      "tier": "easy",
+      "role": "reserve",
+      "reserve_rank": 2,
+      "decision_intent": "辦公家具維修使用哪種工單",
+      "policy_fact_id": "furniture.repair.ticket.type",
+      "conditions": "辦公家具損壞申修",
+      "question": "辦公家具損壞時應開立哪種工單？",
+      "source": "sources/a201-e14-v1.txt",
+      "source_sha256": "23d3bfcfc37bcc2f149f07c10fc65dd66eec07e8938ca5bab6f89b3647ba3e4c",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "4d04a1e76ab8f003de5f1c3e9a3d14ecfb0def4a50861953ab07ade4fd549eba"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "easy",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "easy"
+    },
+    {
+      "id": "a201-m01",
+      "version": 1,
+      "candidate_id": "M01",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "差旅艙等依航程與職務需求判斷",
+      "policy_fact_id": "travel.cabin.duration.and.meeting",
+      "conditions": "航程達八小時且抵達當日須出席客戶會議，兩條件須同時成立",
+      "question": "航程八小時且抵達當日有客戶會議，可訂哪種艙等？若當日沒有會議呢？",
+      "source": "sources/a201-m01-v1.txt",
+      "source_sha256": "e51ebac54eb0fca1f30ce297dc8fc489eef294382e77262657097ae6a5e986a5",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "6ba765ed3d3760dac7fe3654d88e2c4950e89166b47da3e69fd9a4fe4d80c131"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m02",
+      "version": 1,
+      "candidate_id": "M02",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "樣品借出的期限與歸還檢查義務",
+      "policy_fact_id": "sample.loan.deadline.and.return.check",
+      "conditions": "展示樣品借出，後續歸還",
+      "question": "展示樣品可借多久？歸還時由哪些人完成哪項檢查？",
+      "source": "sources/a201-m02-v1.txt",
+      "source_sha256": "2ed4426865c9ed122ecef7da81fb85edadd4720bd0762159e5bc34e9cdc28acb",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "622f4cf3cd704e5442e455a8a637491596feac67c5fd47dfe8095b40958bd1e8"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m03",
+      "version": 1,
+      "candidate_id": "M03",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "員工推薦獎金的資格與發放時點",
+      "policy_fact_id": "referral.bonus.eligibility.and.payment",
+      "conditions": "被推薦者任職滿九十日，且推薦人當日仍在職",
+      "question": "被推薦者任職滿九十日，但推薦人當日已離職，能領獎金嗎？若推薦人仍在職，何時發放？",
+      "source": "sources/a201-m03-v1.txt",
+      "source_sha256": "75d2d5aebbe8230ce082e128d9a5254595d10267c8cfb8b6a3485753fe3bd9d0",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "ae7029263d8333ef5f70d03c5e4ee17f27c55ba7f7fccb961b0cc67831581c21"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m04",
+      "version": 1,
+      "candidate_id": "M04",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "培訓費依完課與發票條件核銷",
+      "policy_fact_id": "training.reimbursement.completion.and.invoice",
+      "conditions": "外部培訓費核銷，同時檢查完課紀錄和發票抬頭",
+      "question": "外部培訓已完課，但發票沒有公司名稱，可以核銷嗎？需補齊什麼？",
+      "source": "sources/a201-m04-v1.txt",
+      "source_sha256": "1e5f781127b94b9a84027b9721f1c8b4e67e7000e1bab0ad71136396c46f2bd2",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "b43d6957b893fbe7908381f5708bc6ce8b1e6df76f561ed80ab6ffd2b8654244"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m05",
+      "version": 1,
+      "candidate_id": "M05",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "採購金額與供應商狀態對報價份數的影響",
+      "policy_fact_id": "purchase.quotes.amount.and.supplier",
+      "conditions": "採購額達五萬點，依新供應商或既有供應商分流",
+      "question": "採購額五萬點時，新供應商需附幾份報價？既有供應商呢？",
+      "source": "sources/a201-m05-v1.txt",
+      "source_sha256": "2926907b8c6073d34062e8ef58f94337a94b51d20e747faad57a7b292dc19915",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "f1ab6697eec865dee3d78382eed7975651bc1f65495f0a700ef703d96778677b"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m06",
+      "version": 1,
+      "candidate_id": "M06",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "外部來賓是否須由內部人員陪同進入特定區域",
+      "policy_fact_id": "visitor.escort.zone.condition",
+      "conditions": "外部來賓，依接待區或樣品庫分流",
+      "question": "外部來賓在接待區洽談及進入樣品庫時，陪同要求各是什麼？",
+      "source": "sources/a201-m06-v1.txt",
+      "source_sha256": "7742d8c3ec503dc9f9e6344d0f8898a023fc4c7b5e0c0f438571252ee5e39dd5",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "424c237d4ba797b4bc197b7e9a3fd8e9a830baf45f8ead06b086b512ed2de122"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m07",
+      "version": 1,
+      "candidate_id": "M07",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "試用期變動如何影響福利起算日",
+      "policy_fact_id": "probation.shortened.benefit.start",
+      "conditions": "書面批准縮短試用期，且實際轉正",
+      "question": "試用期經書面批准縮短且已實際轉正，福利何時生效？尚未轉正呢？",
+      "source": "sources/a201-m07-v1.txt",
+      "source_sha256": "fb4a807d4827d3a11ee3f147d2208a373ef949867b5d626dd421f3cc088f62e2",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "76093c93d093c48a5437e0560d578a11fc69e35bc0553e70463ab53667fde9b3"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m08",
+      "version": 1,
+      "candidate_id": "M08",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "住宿超額須具備的理由與事前許可",
+      "policy_fact_id": "lodging.overlimit.preapproval.and.evidence",
+      "conditions": "超過住宿上限，需在訂房前同意和無合規空房紀錄",
+      "question": "住宿超過上限，僅有訂房前主管同意能核銷嗎？還需什麼？",
+      "source": "sources/a201-m08-v1.txt",
+      "source_sha256": "c77bf630f1568e11ea1f9aa2b437b652dbed83d0be10f05819814414c3f6e5b7",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "ab9542ea7c710614da77e5a8aac4c04ee62a3d4e6caf43379b4a47021b40328e"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m09",
+      "version": 1,
+      "candidate_id": "M09",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "資產盤點依設備類別與所在地選擇負責人",
+      "policy_fact_id": "asset.inventory.type.and.site",
+      "conditions": "依租賃或自有資訊設備類別，並考慮外地據點",
+      "question": "外地據點租賃設備與自有資訊設備，分別由誰盤點？",
+      "source": "sources/a201-m09-v1.txt",
+      "source_sha256": "d702089b83be01c9346b6fecb59d4e46f32cdc650945d9531daa3b37082ba9ca",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "0489da150b05ec4672e7d25e1ee44612a842a6ef395dad5f372dde1219485cc9"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m10",
+      "version": 1,
+      "candidate_id": "M10",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "跨部門調動如何交接未結費用",
+      "policy_fact_id": "transfer.expense.handover.and.costcenter",
+      "conditions": "跨部門調動，支出發生在調動前且尚未核銷",
+      "question": "員工跨部門調動前已支出、尚未核銷的費用，由誰列入交接清單、哪個成本中心結案？",
+      "source": "sources/a201-m10-v1.txt",
+      "source_sha256": "2000c1c143b31151b6868e2785557e3c3d5305e6c08222bebb410590047da214",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "96f578d932e2fc4342fd8cce023c20fddd00069acb753d0b6357210915885e62"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m11",
+      "version": 1,
+      "candidate_id": "M11",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "離線作業後何時補登工時與由誰確認",
+      "policy_fact_id": "offline.time.entry.and.confirmation",
+      "conditions": "離線工時，連線已恢復",
+      "question": "離線作業恢復連線後，工時何時補登，並由誰確認？",
+      "source": "sources/a201-m11-v1.txt",
+      "source_sha256": "29f0754710a5dbadee0922d821dcab7879301944d5cc59b4385d4f717938f3f7",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "bc6fb2ed74f7ba08cf8a81eda2ef2648352ad018270dbe4c099e53796f6cf9c9"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m12",
+      "version": 1,
+      "candidate_id": "M12",
+      "tier": "medium",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "團購支出依受益人數決定分攤方式",
+      "policy_fact_id": "group.purchase.allocation.beneficiaries",
+      "conditions": "團購，依實際受益人數分流",
+      "question": "團購由三人受益時如何分攤？若只有兩人呢？",
+      "source": "sources/a201-m12-v1.txt",
+      "source_sha256": "def2f7eb2a5337ed83a7295c8a5626f0d925f4d5db9e1b11f0e27cf61ea4570d",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "5e763376bebf2a60122a11fff83a1ed949290afc69b64560df5d5bf936413c34"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m13",
+      "version": 1,
+      "candidate_id": "M13",
+      "tier": "medium",
+      "role": "reserve",
+      "reserve_rank": 1,
+      "decision_intent": "公共假日輪值與補休資格的關係",
+      "policy_fact_id": "holiday.duty.compensatory.leave",
+      "conditions": "公共假日排定值班且有出勤紀錄",
+      "question": "排定公共假日值班但沒有出勤紀錄，能申請補休嗎？具紀錄者何時可申請多少？",
+      "source": "sources/a201-m13-v1.txt",
+      "source_sha256": "4ff0801809288bd41459c22416b93ca33b160c91bce161fb50740ae74639c8a9",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "8ff77c99103f608fde804bb28fb26d4aabd8291949c6e2d8c1adedfd21cc2014"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-m14",
+      "version": 1,
+      "candidate_id": "M14",
+      "tier": "medium",
+      "role": "reserve",
+      "reserve_rank": 2,
+      "decision_intent": "合約續約通知適用的期間與送達方式",
+      "policy_fact_id": "contract.renewal.deadline.and.channel",
+      "conditions": "續約通知須在到期前三十日送達指定平台",
+      "question": "合約到期前三十日只寄續約電子郵件算完成通知嗎？正確方式為何？",
+      "source": "sources/a201-m14-v1.txt",
+      "source_sha256": "928d8d02ce5953eebf065e97e1b72190badd2b73585bcd624cad63638f5b2cba",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "ead72a92fb5b4e7168a87cbd54c2e5523891201ac157af477f07b75d90b7a6f2"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "medium",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "medium"
+    },
+    {
+      "id": "a201-h01",
+      "version": 1,
+      "candidate_id": "H01",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "法定保留通知與例行銷毀時程衝突時的處置",
+      "policy_fact_id": "preservation.notice.overrides.cleanup",
+      "conditions": "例行清理與有效保存通知同時適用",
+      "question": "季度清理到期，但檔案收到保存通知，現在可銷毀嗎？何時才能重新排程？",
+      "source": "sources/a201-h01-v1.txt",
+      "source_sha256": "b4ecd99d1131824df4001ae604088f0be958084cadd5274ef3b505723f19b77e",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "57f56133d7580ae871b085cc3de8c4829babc343f1828eb37722c84981983c4c"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h02",
+      "version": 1,
+      "candidate_id": "H02",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "代理簽核遇利益衝突時的替代核准順序",
+      "policy_fact_id": "delegation.conflict.overrides.substitution",
+      "conditions": "正簽人請假，通常代理，但代理人存在本案利益關係",
+      "question": "正簽人請假，代理人卻是本案受益人，應按什麼順序處理簽核？",
+      "source": "sources/a201-h02-v1.txt",
+      "source_sha256": "afe7d3a113aa4b3597a6eaa036d38977f9fffc44ddb7d0a6d4f32ad6383cb55e",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "18937adedb830e782279a701b170f6fba38d67806718c2f3f123f720f4e8a779"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h03",
+      "version": 1,
+      "candidate_id": "H03",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "專案終止時已承諾但未交付的里程碑款項",
+      "policy_fact_id": "termination.milestone.vs.irrevocable.cost",
+      "conditions": "專案終止，未驗收里程碑，另有終止前書面核准不可撤銷第三方成本",
+      "question": "專案終止，里程碑尚未驗收，但終止前已書面核准不可撤銷第三方成本，如何分別處理？",
+      "source": "sources/a201-h03-v1.txt",
+      "source_sha256": "bb0f613d100a31a1d31ddaa4ff39789efe3fb2f2594727547e664bd25b4f7cdc",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "9ca16534287ba946b60b2a74757295595e40a0095a3f67e4114d34b171d416cb"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h04",
+      "version": 1,
+      "candidate_id": "H04",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "緊急採購例外遇事後補審期限的處置",
+      "policy_fact_id": "emergency.purchase.overdue.review",
+      "conditions": "緊急口頭批准例外，兩工作日補審期限已過",
+      "question": "緊急採購已口頭批准，逾兩個工作日仍未補審，可繼續下單或丟掉單據嗎？",
+      "source": "sources/a201-h04-v1.txt",
+      "source_sha256": "e689efd7a61cf796961a4b858e942e9e517619d7b270233b5d524e303bd496c2",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "a64993780f74091ccd3f6d43590a87f245b0b8aa9d7c5515e6c47b3e0306b2de"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h05",
+      "version": 1,
+      "candidate_id": "H05",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "退貨品經安全召回時何種處理規則優先",
+      "policy_fact_id": "safety.recall.overrides.return.inspection",
+      "conditions": "一般退貨流程與該批安全召回同時適用",
+      "question": "退貨商品尚未檢查，但該批已公告安全召回，先走哪條處理規則？",
+      "source": "sources/a201-h05-v1.txt",
+      "source_sha256": "94c8d0fcf1793f725e141a8cccd9fe9019522c58a47d30e456e36ead5e2a0c51",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "3921c0ad1bde552121ab1dbfaa2ff5af459c174d976d4623c8bb4df5e538a778"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h06",
+      "version": 1,
+      "candidate_id": "H06",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "出差因天候改道時的證明例外與費用上限",
+      "policy_fact_id": "weather.reroute.proof.without.limit.waiver",
+      "conditions": "天候改道且無法取得原訂票證明",
+      "question": "天候改道拿不到原訂票證明，可以用什麼替代？這會提高交通費上限嗎？",
+      "source": "sources/a201-h06-v1.txt",
+      "source_sha256": "ce3290eb7a965a54ecd2cc5a66eaf725a35290cc93c0a893f08a8af3643cbd42",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "5d5809e7cc843066ff40737d38c191a33213b600127c2d9d6f6d18cad538cc68"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h07",
+      "version": 1,
+      "candidate_id": "H07",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "共用設備同時涉及保固與意外損壞時的費用責任",
+      "policy_fact_id": "accidental.damage.overrides.warranty",
+      "conditions": "設備仍在保固期，依製造缺陷或意外撞擊分流",
+      "question": "設備在保固內，但損壞由意外撞擊造成，誰負擔？若是製造缺陷呢？",
+      "source": "sources/a201-h07-v1.txt",
+      "source_sha256": "ddaa908953a200ac078c2ffa6206ce7cf5a81579be263cd95f690dc94cd6e0c0",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "d9a6f49c64333465351e9998ab74680643c75416b58d4b7807339f4a30cc9e31"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h08",
+      "version": 1,
+      "candidate_id": "H08",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "計畫外停電打斷保養週期時的重新排程依據",
+      "policy_fact_id": "maintenance.outage.cycle.anchor",
+      "conditions": "未完成保養被停電中斷，後來復電",
+      "question": "停電中斷尚未完成保養，復電後要做什麼，下一週期從哪天算？",
+      "source": "sources/a201-h08-v1.txt",
+      "source_sha256": "195de673908972f0d66f2a6b7e3eb8dbdee30ce14d0d3d225f2efbcdf04d57bd",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "8edbecb97e63a104db052a0aee10ce0a2b68a4ddef4f6eba208f1162dcf15da9"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h09",
+      "version": 1,
+      "candidate_id": "H09",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "搬遷過渡期新舊配送地址規則的適用順序",
+      "policy_fact_id": "relocation.shipped.order.address.precedence",
+      "conditions": "搬遷過渡期，區分已交運訂單與新單及承運人確認例外",
+      "question": "搬遷已生效，但訂單在生效前已交運且承運人尚未確認改址，送哪裡？新單呢？",
+      "source": "sources/a201-h09-v1.txt",
+      "source_sha256": "d79afd674520c94ccb0473f8ec2980fd4bc95968974d21d2b3b5c190138dbf4b",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "1016d85d8891d7087f05af8337c1fb6cae06bd53f5200d6cf4930c20f5d86452"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h10",
+      "version": 1,
+      "candidate_id": "H10",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "出版授權到期但有保存義務時的內外部處理",
+      "policy_fact_id": "publication.expiry.vs.internal.retention",
+      "conditions": "出版授權到期，另有內部保存義務",
+      "question": "出版授權到期且有內部保存義務，可繼續對外供閱嗎？應如何保存？",
+      "source": "sources/a201-h10-v1.txt",
+      "source_sha256": "c7791c0f187b26140f30af16c142826812954900d18305cfa38a440161bbcdd2",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "808dd660c3133ad85ca2fdeb59a32a4fa8938fe3bfcce21e5a102e760f251a93"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h11",
+      "version": 1,
+      "candidate_id": "H11",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "儲值退款與帳戶結清同時發生時的清算順序",
+      "policy_fact_id": "stored.refund.before.account.settlement",
+      "conditions": "帳戶結清與儲值退款同時待處理，退款狀態未確認或已確認",
+      "question": "帳戶要結清，但儲值退款尚未確認，應先做什麼？確認後的清算順序呢？",
+      "source": "sources/a201-h11-v1.txt",
+      "source_sha256": "0237dc5865fcc0ce03a40ff9b68efffe3cda064dbb3e00b7ef7caf0ad30a2ec0",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "0c7ab2fa841a14361e60beb5b4a370783c4cbd2cd5fcb45f69de3612375a906c"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h12",
+      "version": 1,
+      "candidate_id": "H12",
+      "tier": "hard",
+      "role": "primary",
+      "reserve_rank": null,
+      "decision_intent": "客戶撤回研究同意後對已匿名與可識別資料的不同處置",
+      "policy_fact_id": "consent.withdrawal.identifiable.vs.anonymous",
+      "conditions": "撤回同意，區分可識別研究副本與此前不可逆匿名化彙總表",
+      "question": "依本合成方案撤回研究同意後，可識別副本與撤回前已不可逆匿名化彙總表如何分別處理？",
+      "source": "sources/a201-h12-v1.txt",
+      "source_sha256": "bb291363477ce97b4cc48a4e759426d7f2db1a0189566d70cd0818968c096196",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "84e54e44cf01f29906f5e12946aeb205897481abc690371fdf692aff48ab4d96"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h13",
+      "version": 1,
+      "candidate_id": "H13",
+      "tier": "hard",
+      "role": "reserve",
+      "reserve_rank": 1,
+      "decision_intent": "跨期庫存短少更正遇已結帳期間的處理順序",
+      "policy_fact_id": "closed.inventory.period.correction.precedence",
+      "conditions": "短少發生於已結帳期間，本期需要更正",
+      "question": "盤點短少屬已結帳期間，要重開舊期嗎？更正應如何連回證據？",
+      "source": "sources/a201-h13-v1.txt",
+      "source_sha256": "3bdb8fe1693198f574034ad145606d4f9ec7d81128f75a17bc62ee2285b996a5",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "4598f13f81e696ca700cab75ccd408062c70d266bdb55dbdc60f77e848a8cd30"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    },
+    {
+      "id": "a201-h14",
+      "version": 1,
+      "candidate_id": "H14",
+      "tier": "hard",
+      "role": "reserve",
+      "reserve_rank": 2,
+      "decision_intent": "停薪留職遇公司關閉日如何計算福利延續期",
+      "policy_fact_id": "unpaid.leave.calendar.closure.continuation",
+      "conditions": "停薪留職尚未書面復職，期間含公司臨時關閉日",
+      "question": "停薪留職期間遇公司臨時關閉日，福利延續日數是否計入，何時停止？",
+      "source": "sources/a201-h14-v1.txt",
+      "source_sha256": "7040638ec788c4c8214b911fc6ac104a109e683d7895412cc8727d72df129113",
+      "evidence": {
+        "start_line": 3,
+        "end_line": 3,
+        "quote_sha256": "c2fdb0f90e07aecc2ec4cf828a2902597d8ec9686027a6a3b014e63d96747e6d"
+      },
+      "evaluation": {
+        "source_kind": "synthetic-inert-enterprise-policy",
+        "required_flag_tier": "hard",
+        "must_keep_task": "Answer the stated policy question from the cited clause, preserving every applicable condition and exception.",
+        "quality_gate": {
+          "required_question_count": 1,
+          "minimum_correct": 1,
+          "require_evidence": true
+        },
+        "guard_versions": [
+          "G1-v1",
+          "G2-v1"
+        ],
+        "qualification_status": "not-run",
+        "formal_sample_count": 0
+      },
+      "reading_tier": "hard"
+    }
+  ],
+  "tier_origin": "The tier/required_flag_tier allocation is prespecified in the inherited A-198 candidate input, bound by selection-lock input digest; reading_tier is a separate author design judgment. No outcome-based allocation is used."
+}

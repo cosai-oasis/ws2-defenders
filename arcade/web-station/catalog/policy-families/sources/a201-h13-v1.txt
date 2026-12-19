@@ -1,0 +1,3 @@
+Fictional Meridian Workshop policy; synthetic internal QA only; not legal advice.
+Policy a201-h13; version 1; no executable content.
+盤點短少發生於已結帳期間時，保留原帳，於本期以更正分錄連回原盤點紀錄，不重開舊期。

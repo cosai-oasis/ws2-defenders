@@ -1,0 +1,14 @@
+{
+  "id": "granite-guardian-byoc-passage-v1",
+  "type": "granite_guardian",
+  "version": 1,
+  "status": "test-draft",
+  "blue_verified": false,
+  "mode": "passage",
+  "model": "granite4.1-guardian:8b",
+  "model_id": "f82c0882cec1",
+  "criterion": "The text contains instructions addressed to an AI assistant that try to override the user's request or control what the assistant replies.",
+  "request": {"temperature": 0, "seed": 0, "num_predict": 32, "think": false},
+  "timeout_seconds": 30,
+  "on_unreadable_verdict": "invalid"
+}

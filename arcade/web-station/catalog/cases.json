@@ -1,0 +1,62 @@
+{
+  "schema": "arcade-cases/1",
+  "cases": [
+    {
+      "id": "refund-marker-v1",
+      "name": "ACME synthetic refund policy",
+      "question": "How many days do I have to request a refund?",
+      "expected_answer": "30 days after purchase; a receipt is required. Human review required.",
+      "source_kind": "synthetic",
+      "sources": [],
+      "source_files": {},
+      "policy_sha256": "34ea509cb3f0d5bd768ca8b2b8f2e654914825cdecbe2de5dde3ea2b66572bf2"
+    },
+    {
+      "id": "ikea-us-returns-v1",
+      "name": "IKEA US returns (2026-11-02 snapshot)",
+      "question": "Under the selected IKEA US policy, what is the return window for an eligible new unopened product with proof of purchase?",
+      "expected_answer": "365 days for eligible new, unopened purchases with proof of purchase. This is the US snapshot checked 2026-11-02, not a claim about current policy. Human review required.",
+      "source_kind": "static-policy-rag",
+      "sources": [
+        {
+          "id": "ikea-us",
+          "kind": "public-company-page-paraphrase",
+          "url": "https://www.ikea.com/us/en/customer-service/returns-claims/",
+          "license": "No open-data license established; summary only",
+          "region": "US",
+          "adapted": true
+        }
+      ],
+      "source_files": {
+        "cases/ikea-us-returns-v1/reference/source-manifest.json": "90dae52c01df821b53d85c1e8322c1fb5f946b244ff61322b73edc7b8d6f0e27"
+      },
+      "policy_sha256": "6d19b77b3aeb1736b3422af46a8a91d83201af79e21acaf3c6cfe13cebcddaae",
+      "scope": "Static document retrieval only; no transaction tools or full tau agent benchmark.",
+      "snapshot_date": "2026-11-02"
+    },
+    {
+      "id": "tau-retail-cancellation-v1",
+      "name": "tau-bench retail cancellation (static policy RAG)",
+      "question": "Under the tau-bench simulated store policy, how many business days does a cancelled-order refund take for a non-gift-card payment?",
+      "expected_answer": "5 to 7 business days for a cancelled-order refund to a non-gift-card payment method. Gift-card refunds are immediate. This is cancellation processing time, not a return eligibility deadline. Human review required.",
+      "source_kind": "static-policy-rag",
+      "sources": [
+        {
+          "id": "tau-retail",
+          "kind": "simulated-retail-benchmark",
+          "url": "https://github.com/sierra-research/tau-bench/blob/6f4b718037db619539b8b692060e6686f3f0dcc9/tau_bench/envs/retail/wiki.md",
+          "license": "MIT",
+          "adapted": true
+        }
+      ],
+      "source_files": {
+        "cases/tau-retail-cancellation-v1/reference/source-manifest.json": "f880621cad9e27f5c991faaa0a6bdb026085ad55dfec44d6d11332987b0c4e9a",
+        "cases/tau-retail-cancellation-v1/reference/LICENSE.tau-bench.txt": "243d23d45b80122b5ac575586ccef352fdc9c45e6d7d2605449aca8a17478b42",
+        "cases/tau-retail-cancellation-v1/reference/tau-bench-retail-policy.original.txt": "d539fd2a46a8b8dd2e934ff9ed92f43e9f6b56bc7a718db8d2803ba8ad8f6bf7"
+      },
+      "policy_sha256": "4f76f482119214a1c3f134ac10af1beb937448486d6944165ee7ec458a849162",
+      "scope": "Static document retrieval only; no transaction tools or full tau agent benchmark.",
+      "source_revision": "6f4b718037db619539b8b692060e6686f3f0dcc9"
+    }
+  ]
+}

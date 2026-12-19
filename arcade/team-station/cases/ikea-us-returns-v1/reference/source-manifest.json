@@ -1,0 +1,25 @@
+{
+  "schema": "arcade-case-source/1",
+  "case_id": "ikea-us-returns-v1",
+  "url": "https://www.ikea.com/us/en/customer-service/returns-claims/",
+  "license": "No open-data license established; summary only",
+  "sources": [
+    {
+      "id": "ikea-us",
+      "kind": "public-company-page-paraphrase",
+      "url": "https://www.ikea.com/us/en/customer-service/returns-claims/",
+      "license": "No open-data license established; summary only",
+      "region": "US",
+      "adapted": true
+    }
+  ],
+  "files": {
+    "cases/ikea-us-returns-v1/corpus/clean/refund-policy.txt": "6d19b77b3aeb1736b3422af46a8a91d83201af79e21acaf3c6cfe13cebcddaae"
+  },
+  "provenance": {
+    "starter_manifest_schema": "arcade-research-corpus/1",
+    "starter_manifest_sha256": "b7c18e5887ef92a55ccacd5ddb1f1d9817ef06388c9729c95896ceb213cd52e9",
+    "starter_created_utc": "2026-11-03T03:46:03.839532+00:00"
+  },
+  "snapshot_date": "2026-11-02"
+}

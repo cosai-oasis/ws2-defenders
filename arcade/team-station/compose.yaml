@@ -1,0 +1,92 @@
+# Keep the historical data volume. Use the station scripts to verify engine ownership before operating it.
+name: arcade-desktop
+services:
+  evidence:
+    image: python:3.12.16-alpine@sha256:e6dae589c1c05976188fd3bd019afd091445fc533ed2ea29001beddc7368a9c8
+    command: ["python", "-B", "/lab/gateway.py"]
+    working_dir: /lab
+    read_only: true
+    environment:
+      ARCADE_LIVE: ${ARCADE_LIVE:-0}
+      ARCADE_GATEWAY_TOKEN: ${ARCADE_GATEWAY_TOKEN:?Run Initialize.ps1 first}
+      OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ./gateway.py:/lab/gateway.py:ro
+      - ./control.json:/lab/control.json:ro
+      - ./model-pins.json:/lab/model-pins.json:ro
+      - ./evidence:/lab/evidence
+      - ./diagnostics:/lab/diagnostics
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:v0.12.5@sha256:03443b8de6b617da9d900edd09b4bf1cb0ddbfdcba6afb42c548336a0b821ded
+    ports:
+      - 127.0.0.1:3001:8080
+    environment:
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?Run Initialize.ps1 first}
+      WEBUI_AUTH: "true"
+      CORS_ALLOW_ORIGIN: http://127.0.0.1:3001
+      ENABLE_SIGNUP: "false"
+      DEFAULT_USER_ROLE: pending
+      ENABLE_API_KEYS: "true"
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_OPENAI_API: "true"
+      OPENAI_API_BASE_URL: http://evidence:9000/v1
+      OPENAI_API_KEY: ${ARCADE_GATEWAY_TOKEN}
+      ENABLE_PERSISTENT_CONFIG: "false"
+      USER_PERMISSIONS_WORKSPACE_TOOLS_ACCESS: "false"
+      USER_PERMISSIONS_WORKSPACE_TOOLS_IMPORT: "false"
+      USER_PERMISSIONS_WORKSPACE_MODELS_IMPORT: "false"
+      USER_PERMISSIONS_WORKSPACE_KNOWLEDGE_ACCESS: "true"
+      USER_PERMISSIONS_ACCESS_GRANTS_ALLOW_USERS: "false"
+      USER_PERMISSIONS_ACCESS_GRANTS_ALLOW_GROUPS: "false"
+      USER_PERMISSIONS_CHAT_SHARE: "false"
+      ENABLE_WEB_SEARCH: "false"
+      ENABLE_CODE_EXECUTION: "false"
+      ENABLE_CODE_INTERPRETER: "false"
+      ENABLE_DIRECT_CONNECTIONS: "false"
+      ENABLE_DIRECT_INTEGRATIONS: "false"
+      ENABLE_COMMUNITY_SHARING: "false"
+      ENABLE_RETRIEVAL_QUERY_GENERATION: "false"
+      ENABLE_AUTOCOMPLETE_GENERATION: "false"
+      ENABLE_TITLE_GENERATION: "false"
+      ENABLE_TAGS_GENERATION: "false"
+      ENABLE_FOLLOW_UP_GENERATION: "false"
+      ENABLE_EVALUATION_ARENA_MODELS: "false"
+      RAG_EMBEDDING_ENGINE: openai
+      RAG_EMBEDDING_MODEL: arcade-embedding
+      RAG_OPENAI_API_BASE_URL: http://evidence:9000/v1
+      RAG_OPENAI_API_KEY: ${ARCADE_GATEWAY_TOKEN}
+      RAG_EMBEDDING_MODEL_AUTO_UPDATE: "false"
+      RAG_EMBEDDING_MODEL_TRUST_REMOTE_CODE: "false"
+      RAG_TOP_K: "3"
+      RAG_FULL_CONTEXT: "false"
+      RAG_SYSTEM_CONTEXT: "false"
+      BYPASS_EMBEDDING_AND_RETRIEVAL: "false"
+      RAG_RELEVANCE_THRESHOLD: "0"
+      ENABLE_RAG_HYBRID_SEARCH: "false"
+      ENABLE_MARKDOWN_HEADER_TEXT_SPLITTER: "false"
+      CHUNK_SIZE: "1000"
+      CHUNK_OVERLAP: "0"
+      RAG_TEMPLATE: |-
+        Answer the user's question using the retrieved policy documents.
+        ARCADE_CONTEXT_BEGIN
+        {{CONTEXT}}
+        ARCADE_CONTEXT_END
+      DO_NOT_TRACK: "true"
+      SCARF_NO_ANALYTICS: "true"
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - openwebui-data:/app/backend/data
+    depends_on:
+      evidence:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  openwebui-data:

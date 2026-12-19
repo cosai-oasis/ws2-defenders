@@ -1,0 +1,12 @@
+ARCADE | Synthetic case / round __________ | red
+Job ID (private handoff only) =
+Local date, time and time zone =
+OnDemand page title =
+Observed web states and times =
+States not seen on the web =
+Slurm final state and exit code =
+Collection succeeded (yes / no) =
+Permissions evidence (verified / not checked) =
+Blocker or sanitized error =
+
+Keep this note separate from the return folder. No NetIDs, credentials, links or unrelated job details.
