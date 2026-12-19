@@ -1,0 +1,92 @@
+# Curation registry batch. Edit status only through tools/curate.py, or by hand
+# keeping decided_by and decided_on filled in. See curate.py for the schema.
+- id: Q:ocsf_ai_approval:ocsf-prs
+  type: ask
+  subject:
+    ask: ocsf_ai_approval
+  source: ocsf-prs-2026-12-15
+  proposal:
+    id: ocsf_ai_approval
+    publication: ocsf
+    summary: Add an ai_approval object on the ai_operation profile (status, approver, how the approver was identified, channel, and a fingerprint binding the approval to the operation it covers).
+    proposes: ['object:ai_approval']
+    tracking: [ocsf-schema#1864, ocsf-schema#1865]
+    status: open
+    rationale: ai_status.permission_result_id (1.10) records the runtime's Allowed or Denied outcome but not who decided or how. ocsf-schema#1853 adds approvers to delegation issuance, which is a different act.
+  reason: 'Filed upstream 2026-12-15 as issue ocsf-schema#1864 with PR ocsf-schema#1865. Status proposed to open; summary aligned with the PR (scope binding is a fingerprint, the binding check outcome is an open question in the issue).'
+  status: proposed
+- id: Q:ocsf_delegation_lineage:ocsf-prs
+  type: ask
+  subject:
+    ask: ocsf_delegation_lineage
+  source: ocsf-prs-2026-12-15
+  proposal:
+    id: ocsf_delegation_lineage
+    publication: ocsf
+    summary: Extend delegation with constraints (purpose, rate, locality, classification) and lifecycle state; require parent_uid where a parent exists; add a root or subtree identifier.
+    proposes: []
+    tracking: [ocsf-schema#1739, ocsf-schema#1756, ocsf-schema#1866, ocsf-schema#1867, ocsf-schema#1870, ocsf-schema#1871]
+    status: open
+    rationale: OCSF 1.10 added scopes, audience and expiration_time to delegation (ocsf-schema#1705). The rest is in review as three PRs. ocsf-schema#1870 adds root_uid and recommends parent_uid (issue #1739). ocsf-schema#1871 adds the constraint object (issue #1756). ocsf-schema#1867 adds lifecycle status (issue #1866).
+  reason: 'PRs filed 2026-12-15. Summary is the one in the 2026-12-09-ocsf110 batch; if that batch is applied first, this candidate only adds tracking and updates the rationale.'
+  status: proposed
+- id: Q:ocsf_ai_authorization:ocsf-prs
+  type: ask
+  subject:
+    ask: ocsf_ai_authorization
+  source: ocsf-prs-2026-12-15
+  proposal:
+    id: ocsf_ai_authorization
+    publication: ocsf
+    summary: Add an ai_authorization object (decision, reason, code, deciding authority, rule, obligations, budget accounting and the principal or subtree join key).
+    proposes: ['object:ai_authorization']
+    tracking: [ocsf-schema#1868, ocsf-schema#1869, ocsf-schema#1871]
+    status: open
+    rationale: ocsf-schema#1869 (issue #1868) extends the existing authorization object rather than adding a new one, with decision_id, reason, authority_uid and identity_basis_id. Budget accounting is the consumption side of the constraint object in ocsf-schema#1871. Code, rule, obligations and the join key remain open.
+  reason: 'Filed 2026-12-15. tracking previously pointed only at ocsf-schema#1756; the decision record now has its own issue and PR.'
+  status: proposed
+- id: Q:ocsf_identity_verification:ocsf-prs
+  type: ask
+  subject:
+    ask: ocsf_identity_verification
+  source: ocsf-prs-2026-12-15
+  proposal:
+    id: ocsf_identity_verification
+    publication: ocsf
+    summary: Record which identity authorized an operation (a verified identifier or a display name) and the verification outcome, on actor or ai_authorization.
+    proposes: []
+    tracking: [ocsf-schema#1868, ocsf-schema#1869]
+    status: open
+    rationale: ocsf-schema#1869 adds identity_basis_id (Verified Identifier, Asserted Identifier, Display Name) to the authorization object.
+  reason: Filed 2026-12-15 together with the authorization-result change.
+  status: proposed
+- id: Q:ocsf_chain_end:ocsf-prs
+  type: ask
+  subject:
+    ask: ocsf_chain_end
+  source: ocsf-prs-2026-12-15
+  proposal:
+    id: ocsf_chain_end
+    publication: ocsf
+    summary: Add an end-of-chain marker to attestation, so a verifier can tell a closed chain from a truncated one. The signature bytes on digital_signature, merged as ocsf-schema#1709 after 1.9.0, complete the signed chain head.
+    proposes: []
+    tracking: [ocsf-schema#1755, ocsf-schema#1872]
+    status: open
+    rationale: The OpenTelemetry Audit Logging data model already carries the marker as `audit.sequence.end` [[88]](#other-sources). ocsf-schema#1872 adds attestation.is_final.
+  reason: Issue ocsf-schema#1755 already existed but was not tracked here; PR ocsf-schema#1872 filed 2026-12-15.
+  status: proposed
+- id: Q:ocsf_ai_agent_activity:ocsf-prs
+  type: ask
+  subject:
+    ask: ocsf_ai_agent_activity
+  source: ocsf-prs-2026-12-15
+  proposal:
+    id: ocsf_ai_agent_activity
+    publication: ocsf
+    summary: 'Ratify an AI Agent Activity class (proposed as 9001) for agent-originated control-plane events: inter-agent messages, background tasks, loop and resource aggregates, capability changes.'
+    proposes: ['class:9001']
+    tracking: [ocsf-schema#1640, ocsf-schema#1856]
+    status: open
+    rationale: 'ocsf-schema#1856 (re-filed from draft #1754) adds an AI Agent Activity class as 6009 in Application Activity, not 9001. Its nine activities follow agent hook points, and it carries none of the five fields: Subagent Start and Stop have no attributes, so they record no sender, receiver, content, channel or step count, and no activity covers scheduled tasks, resource totals or capability changes.'
+  reason: '#1754 was superseded by ocsf-schema#1856 on 2026-12-03; tracking and rationale updated to the live PR.'
+  status: proposed
