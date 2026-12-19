@@ -1,0 +1,294 @@
+# Curation registry batch. Edit status only through tools/curate.py, or by hand
+# keeping decided_by and decided_on filled in. See curate.py for the schema.
+- id: Q:ocsf_stop_reason:ocsf110
+  type: ask
+  subject:
+    ask: ocsf_stop_reason
+  source: issue-194
+  proposal:
+    id: ocsf_stop_reason
+    publication: ocsf
+    summary: The ai_status object on the ai_operation profile, released in 1.10.0. Its stop_reason_id carries End of Turn, Token Limit, Tool Use, Session Stop, Content Filter and Sub-Agent Stop.
+    proposes: ['object:ai_status', 'attribute:stop_reason_id']
+    tracking: [ocsf-schema#1704]
+    status: released
+  reason: 'Checked against ocsf-schema v1.10.0 (2d20903). ocsf-schema#1704 merged 2026-10-13 and is in 1.10.0: objects/ai_status.json, on the ai_operation profile. The enum gained Sub-Agent Stop.'
+  status: proposed
+- id: Q:ocsf_refusal:ocsf110
+  type: ask
+  subject:
+    ask: ocsf_refusal
+  source: issue-194
+  proposal:
+    id: ocsf_refusal
+    publication: ocsf
+    summary: 'Add a refusal outcome to ai_status: a value for a refusal the model itself makes, distinct from Content Filter, and the reason given.'
+    proposes: []
+    tracking: []
+    status: proposed
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). stop_reason_id value 5, Content Filter, is "stopped by a safety, policy, or content moderation mechanism rather than by the model"; it includes a refusal raised by a safety classifier. The set has no value for a refusal the model itself makes, and ai_status has no reason attribute. LLM Refusal is MUST, so the remaining gap needs an ask.
+  status: proposed
+- id: Q:ocsf_ai_tool:ocsf110
+  type: ask
+  subject:
+    ask: ocsf_ai_tool
+  source: issue-194
+  proposal:
+    id: ocsf_ai_tool
+    publication: ocsf
+    summary: 'The ai_capability object on the ai_operation profile, released in 1.10.0: name, kind (type_id), source, serving system and transport, the transaction_uid join key, and fingerprints of the description and schemas with an approved baseline.'
+    proposes: ['object:ai_capability', 'attribute:desc_fingerprint', 'attribute:baseline_fingerprint']
+    tracking: [ocsf-schema#1729]
+    status: released
+    rationale: Its fingerprints reuse the `fingerprint` object, which declares `serialization_id`, so this ask already meets the canonicalization rule stated after the asks.
+  reason: 'Checked against ocsf-schema v1.10.0 (2d20903). ocsf-schema#1729 merged 2026-10-07 and is in 1.10.0: objects/ai_capability.json, on the ai_operation profile. What the ask wanted beyond the pull request moves to ocsf_ai_capability_extensions.'
+  status: proposed
+- id: Q:ocsf_ai_capability_extensions:ocsf110
+  type: ask
+  subject:
+    ask: ocsf_ai_capability_extensions
+  source: issue-194
+  proposal:
+    id: ocsf_ai_capability_extensions
+    publication: ocsf
+    summary: 'Extend ai_capability: add the client-side MCP primitives (sampling, elicitation, roots) to type_id, add a trust-boundary value set that names direct-storage and code-execution tools, and add a required-scope attribute.'
+    proposes: ['attribute:tool_trust_boundary']
+    tracking: []
+    status: proposed
+  reason: 'Checked against ocsf-schema v1.10.0 (2d20903). ai_capability.type_id is Tool, Resource, Prompt Template; source_id is MCP, Function, Built-in; transport_id is stdio, Streamable HTTP, HTTP+SSE. No attribute states the authority a capability requires: is_readonly, is_destructive, is_idempotent and is_open_world are self-declared hints. This is the part of ocsf_ai_tool that 1.10.0 did not deliver.'
+  status: proposed
+- id: Q:ocsf_delegation_lineage:ocsf110
+  type: ask
+  subject:
+    ask: ocsf_delegation_lineage
+  source: issue-194
+  proposal:
+    id: ocsf_delegation_lineage
+    publication: ocsf
+    summary: Extend delegation with constraints (purpose, rate, locality, classification), the narrowing check and its rules, and lifecycle state; require parent_uid where a parent exists; add a root or subtree identifier. Scopes, audience and expiry arrived in 1.10.0.
+    proposes: []
+    tracking: [ocsf-schema#1739, ocsf-schema#1756]
+    status: open
+    rationale: ocsf-schema#1756 proposes the constraints as a `constraint` object.
+  reason: 'Checked against ocsf-schema v1.10.0 (2d20903). ocsf-schema#1705 (merged 2026-10-21) added scopes, audience and expiration_time to delegation, so the summary drops scope and the rationale no longer says the schema has no place for audience, scopes and lifetime. #1739 and #1756 are open.'
+  status: proposed
+- id: Q:ocsf_chain_end:ocsf110
+  type: ask
+  subject:
+    ask: ocsf_chain_end
+  source: issue-194
+  proposal:
+    id: ocsf_chain_end
+    publication: ocsf
+    summary: Add an end-of-chain marker to attestation, so a verifier can tell a closed chain from a truncated one. The signature bytes on digital_signature (`value`, in 1.10.0) complete the signed chain head.
+    proposes: []
+    tracking: []
+    status: proposed
+    rationale: The OpenTelemetry Audit Logging data model already carries the marker as `audit.sequence.end` [[88]](#other-sources).
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). digital_signature.value is in 1.10.0 (ocsf-schema#1709), so "merged after 1.9.0" is out of date. Wording only.
+  status: proposed
+- id: M:stop_reason:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: stop_reason
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_status', 'attribute:stop_reason_id']
+    asks: [ocsf_stop_reason]
+    note: '`ai_status.stop_reason_id`. A caller cancel or disconnect is Session Stop.'
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). Each value the field names has a stop_reason_id value; "session stop (caller canceled or disconnected)" is value 4.
+  status: proposed
+- id: M:llm_refusal:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: llm_refusal
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: partial
+    constructs: ['object:ai_status', 'attribute:stop_reason_id']
+    gap: Content Filter records a stop by a safety classifier or guardrail; no value for a refusal the model itself makes, and no reason
+    asks: [ocsf_refusal]
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). Content Filter covers a classifier or guardrail stop. No value for a refusal the model makes and no reason attribute.
+  status: proposed
+- id: M:tool_name:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_name
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_capability', 'attribute:name']
+    asks: &id001 [ocsf_ai_tool]
+  reason: 'Checked against ocsf-schema v1.10.0 (2d20903). ai_capability.name is required: "the name of the capability as advertised by its provider".'
+  status: proposed
+- id: M:tool_id:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_id
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_capability', 'attribute:uid']
+    asks: *id001
+  reason: 'Checked against ocsf-schema v1.10.0 (2d20903). ai_capability.uid: "the stable identifier of the capability itself ... a registry or catalog identifier, or a producer-derived stable key (e.g., serving server identity plus capability name)".'
+  status: proposed
+- id: M:tool_execution_id:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_execution_id
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_capability', 'attribute:transaction_uid']
+    asks: *id001
+    note: '`task_uid` carries the handle of a long-running invocation.'
+  reason: 'Checked against ocsf-schema v1.10.0 (2d20903). ai_capability.transaction_uid: "correlates a request with its result across events - for MCP, the JSON-RPC request id of the call".'
+  status: proposed
+- id: M:tool_definition_digest:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_definition_digest
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_capability', 'attribute:desc_fingerprint', 'attribute:input_schema_fingerprint', 'attribute:output_schema_fingerprint', 'attribute:baseline_fingerprint']
+    asks: *id001
+    note: 'The object carries the approved value in `baseline_fingerprint`, not a match verdict: the consumer compares. Which of the three presented fingerprints the baseline covers is the producer''s to state.'
+  reason: 'Checked against ocsf-schema v1.10.0 (2d20903). desc_fingerprint, input_schema_fingerprint and output_schema_fingerprint identify the contract presented; baseline_fingerprint is the approved value. A judgement call: the schema carries one baseline against three presented fingerprints and no verdict. Proposed as covered because the field asks for the digest and a comparison the consumer can make.'
+  status: proposed
+- id: M:tool_call_io:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_call_io
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: covered
+    constructs: ['class:6003', 'object:ai_capability', 'object:api', 'object:request', 'object:response', 'attribute:data']
+    asks: *id001
+    note: Arguments in `api.request.data` and results in `api.response.data`, beside `ai_capability` on the same event.
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). ai_capability says per-call argument values and results "are carried by the transport objects (e.g., api.request.data / api.response.data)". API Activity inherits ai_operation from the Application category.
+  status: proposed
+- id: M:tool_error_exception:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_error_exception
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: covered
+    constructs: ['attribute:status_id', 'attribute:status_detail', 'object:ai_capability', 'attribute:permission_result_id']
+    asks: *id001
+    note: The outcome is on the event that carries `ai_capability`; `ai_status.permission_result_id` records a call the runtime denied.
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). With ai_capability on the event, status_id and status_detail are the outcome of that tool call, and transaction_uid joins it to the request. ai_status.permission_result_id records a call the runtime denied.
+  status: proposed
+- id: M:mcp_server_identity_primitive:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: mcp_server_identity_primitive
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: partial
+    constructs: ['object:ai_capability', 'object:service', 'attribute:transport_id', 'attribute:type_id', 'attribute:dst_endpoint']
+    gap: type_id has Tool, Resource and Prompt Template; no value for the client-side primitives (sampling, elicitation, roots)
+    asks: [ocsf_ai_tool, ocsf_ai_capability_extensions]
+    note: '`ai_capability.service` names the server that served the primitive; behind a gateway `dst_endpoint` is the gateway.'
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). ai_capability.service is "the logical server that actually served the primitive" behind a gateway, with name and version; transport_id is the transport; dst_endpoint is the endpoint contacted; type_id is the primitive but lists only Tool, Resource and Prompt Template.
+  status: proposed
+- id: M:tool_type_trust_boundary:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_type_trust_boundary
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: partial
+    constructs: ['object:ai_capability', 'attribute:source_id', 'attribute:transport_id']
+    gap: source_id and transport_id separate MCP, function and built-in tools, and local from networked servers; no value for direct-storage or code-execution
+    asks: [ocsf_ai_tool, ocsf_ai_capability_extensions]
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). source_id (MCP, Function, Built-in) and transport_id (stdio against a networked transport, which the schema calls "a real trust boundary") carry part of the field. No value names a direct-storage or a code-execution tool.
+  status: proposed
+- id: M:tool_acl_required_scope:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: tool_acl_required_scope
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: none
+    gap: No required-scope attribute on ai_capability
+    asks: [ocsf_ai_capability_extensions]
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). ai_capability has no attribute for the authority a capability requires or who may invoke it; its is_* attributes are self-declared hints.
+  status: proposed
+- id: M:granted_authorizations_scope:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: granted_authorizations_scope
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: partial
+    constructs: ['object:delegation', 'attribute:scopes']
+    gap: Granted scopes per node; no record of the narrowing check or the rules it ran against
+    asks: &id002 [ocsf_delegation_lineage]
+  reason: 'Checked against ocsf-schema v1.10.0 (2d20903). delegation.scopes: "the authorization scopes granted at this delegation node ... comparing a delegation''s scopes with its parent''s scopes reveals scope attenuation". The field also asks for the narrowing check and the rules it ran against.'
+  status: proposed
+- id: M:resource_indicators_constraints:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: resource_indicators_constraints
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: partial
+    constructs: ['object:delegation', 'attribute:audience', 'attribute:expiration_time']
+    gap: Audience and expiry on delegation; no purpose, rate, locality or classification limit
+    asks: *id002
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). delegation.audience and delegation.expiration_time carry the audience and the time limit. Purpose, rate, locality and classification limits have no attribute; ocsf-schema#1756 is open.
+  status: proposed
+- id: M:token_exchange_scope_narrowing_check:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: token_exchange_scope_narrowing_check
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: partial
+    constructs: ['class:3002', 'object:delegation', 'attribute:scopes', 'attribute:audience']
+    gap: Granted scopes and audience on delegation; no requested scope, so no requested-versus-granted delta
+    asks: *id002
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). The granted side is now on delegation (scopes, audience, expiration_time). The requested scope, the grant type and the check after issuance are not.
+  status: proposed
+- id: M:authorization_decision_record:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: authorization_decision_record
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: partial
+    constructs: ['class:3003', 'object:ai_status', 'attribute:permission_result_id']
+    gap: ai_status.permission_result_id carries the runtime's allow or deny; no reason code, deciding authority, rule or obligations
+    asks: [ocsf_ai_authorization]
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). ai_status.permission_result_id (Allowed, Denied) is "the outcome of the agent runtime's permission check for this operation, as reported by the runtime". It carries the decision only.
+  status: proposed
+- id: M:agent_registration_identity:ocsf:ocsf110
+  type: mapping
+  subject:
+    field: agent_registration_identity
+    publication: ocsf
+  source: issue-194
+  proposal:
+    coverage: covered
+    constructs: ['object:ai_agent', 'attribute:uid']
+    note: OCSF 1.10.0 describes ai_agent as having "a stable logical identity across runs and a restart-sensitive instance identity"; uid is the first, instance_uid the second.
+  reason: Checked against ocsf-schema v1.10.0 (2d20903). The quoted description of ai_agent is unchanged in 1.10.0; the note names the pinned release. Wording only.
+  status: proposed
