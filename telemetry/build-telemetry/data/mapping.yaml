@@ -497,7 +497,7 @@ fields:
     otel:
       coverage: partial
       constructs: [gen_ai.workflow.name]
-      gap: A workflow name, not a run identifier; the run maps to the trace ID
+      gap: A workflow name, not a run identifier; a trace ID identifies a run only while the run stays within one trace
       asks: [otel_run_id]
     aitf:
       coverage: covered
