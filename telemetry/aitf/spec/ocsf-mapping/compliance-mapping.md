@@ -71,10 +71,10 @@ MITRE ATLAS catalogs adversarial techniques against AI systems.
 
 | Technique | Description | Detected From |
 |-----------|-------------|---------------|
-| AML.T0010 | ML Supply Chain Compromise | Supply chain events |
-| AML.T0020 | Poison Training Data | Data poisoning detection |
+| AML.T0010 | Supply Chain Compromise | Supply chain events |
+| AML.T0020 | Training Data Poisoning | Data poisoning detection |
 | AML.T0025 | Exfiltration via ML Inference API | Data retrieval anomalies |
-| AML.T0040 | ML Model Inference API Access | Inference monitoring |
+| AML.T0040 | AI Model Inference API Access | Inference monitoring |
 | AML.T0043 | Craft Adversarial Data | Tool execution, input analysis |
 | AML.T0048 | Command and Control via AI | Agent activity patterns |
 | AML.T0051 | LLM Prompt Injection | Prompt injection detection |
